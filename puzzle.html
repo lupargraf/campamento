@@ -121,9 +121,9 @@
     <!-- Fullscreen Victory Overlay -->
     <div id="victory-modal" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md flex flex-col items-center justify-center p-3 sm:p-6 text-center hidden z-50 victory-fullscreen-anim">
         
-        <!-- Title Above Image (Exact requested text) -->
-        <h2 class="title-font text-2xl sm:text-5xl font-black text-amber-400 tracking-wider mb-3 sm:mb-4 drop-shadow-[0_2px_15px_rgba(251,191,36,0.5)]">
-            ¡¡¡PULZZLE CONSEGUIDO!!!
+        <!-- Title Above Image (Exact requested text with move count) -->
+        <h2 id="victory-title" class="title-font text-2xl sm:text-5xl font-black text-amber-400 tracking-wider mb-3 sm:mb-4 drop-shadow-[0_2px_15px_rgba(251,191,36,0.5)]">
+            ¡¡¡Puzzle conseguido en 0 movimientos!!!
         </h2>
         
         <!-- Maximized Complete Image Display -->
@@ -197,6 +197,7 @@
         const teamInput = document.getElementById('team-input');
         const displayTeamName = document.getElementById('display-team-name');
         const victoryTeamDisplay = document.getElementById('victory-team-display');
+        const victoryTitle = document.getElementById('victory-title');
 
         /**
          * Handles family/team submission
@@ -395,6 +396,7 @@
             }
             if (boardState[15] === 0) {
                 isSolved = true;
+                victoryTitle.textContent = `¡¡¡Puzzle conseguido en ${moveCount} movimientos!!!`;
                 animatePiece16AndShowVictory();
             }
         }
