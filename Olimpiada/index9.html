@@ -5,29 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Olimpiada El Chaparral</title>
     <style>
+        :root {
+            --color-prueba: #2b6cb0;
+        }
+
         * { box-sizing: border-box; }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             margin: 0;
-            padding: 15px;
+            padding: 12px 15px;
             background-color: #f0f2f5;
             color: #1a202c;
             height: 100dvh;
             display: flex;
             flex-direction: column;
+            overflow: hidden;
         }
-        h1 {
-            font-size: 1.4rem;
-            text-align: center;
-            margin: 0 0 12px 0;
-            color: #1a365d;
+
+        /* CABECERA PRINCIPAL */
+        .cabecera-principal {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
             flex-shrink: 0;
         }
+
+        .logo-cabecera {
+            height: 36px;
+            width: auto;
+            max-width: 52px;
+            object-fit: contain;
+            display: none;
+        }
+
+        .logo-cabecera.visible {
+            display: block;
+        }
+
+        h1 {
+            font-size: 1.25rem;
+            text-align: center;
+            margin: 0;
+            color: #1a365d;
+            line-height: 1.15;
+        }
+
         .pantalla {
             display: none;
             flex: 1;
             flex-direction: column;
+            min-height: 0;
         }
+
         .activo {
             display: flex;
         }
@@ -37,138 +69,310 @@
             display: grid;
             grid-template-columns: 1fr;
             grid-template-rows: repeat(8, 1fr);
-            gap: 8px;
+            gap: 7px;
+            min-height: 0;
         }
+
         .btn-prueba {
-            background: #2b6cb0;
-            color: white;
+            color: #ffffff;
             border: none;
             border-radius: 10px;
-            font-size: 1.35rem;
-            font-weight: bold;
+            font-size: 1.3rem;
+            font-weight: 800;
             cursor: pointer;
-            letter-spacing: 0.5px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            letter-spacing: 0.6px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.08s ease, filter 0.15s ease;
         }
+
         .btn-prueba:active {
-            background: #2c5282;
-            transform: scale(0.99);
+            transform: scale(0.985);
+            filter: brightness(0.92);
         }
 
         /* 2. PREVIA JUEZ */
         #p-previa {
-            background: white;
-            padding: 20px;
-            border-radius: 12px;
+            background: #ffffff;
+            padding: 16px 18px;
+            border-radius: 14px;
+            border: 2px solid var(--color-prueba);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            justify-content: space-between;
+            overflow-y: auto;
+        }
+
+        .previa-svg-contenedor {
+            flex: 1;
+            min-height: 90px;
+            max-height: 220px;
+            display: flex;
+            align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin: 4px 0 10px 0;
         }
+
+        .previa-svg-contenedor img {
+            width: 100%;
+            height: 100%;
+            max-width: 240px;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        #previa-titulo {
+            text-align: center;
+            margin: 0 0 12px 0;
+            color: var(--color-prueba);
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
         .input-box {
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
-        .input-box label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 1.05rem; }
+
+        .input-box label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 5px;
+            font-size: 1rem;
+            color: var(--color-prueba);
+        }
+
         .input-box input {
-            width: 100%; padding: 14px; font-size: 1.2rem;
-            border: 2px solid #cbd5e0; border-radius: 8px;
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 1.15rem;
+            border: 2px solid #cbd5e0;
+            border-radius: 8px;
+            color: #1a202c;
         }
+
         .input-box input:focus {
             outline: none;
-            border-color: #3182ce;
+            border-color: var(--color-prueba);
         }
+
         .explicacion {
-            background: #edf2f7; padding: 15px; border-radius: 8px;
-            margin-bottom: 20px; font-size: 0.95rem; line-height: 1.45;
-            border-left: 4px solid #3182ce;
+            background: #f8fafc;
+            padding: 12px 14px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            border-left: 5px solid var(--color-prueba);
+            color: #2d3748;
         }
+
         .btn-grande {
-            background: #38a169; color: white; border: none;
-            padding: 16px; font-size: 1.2rem; font-weight: bold;
-            border-radius: 8px; cursor: pointer; width: 100%;
+            background: var(--color-prueba);
+            color: #ffffff;
+            border: none;
+            padding: 15px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
         }
+
         .btn-volver {
-            background: transparent; color: #718096; border: none;
-            margin-top: 15px; font-size: 1rem; text-decoration: underline; cursor: pointer;
+            background: transparent;
+            color: var(--color-prueba);
+            border: none;
+            margin-top: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
         }
 
         /* 3. CRONÓMETRO */
         #p-crono {
-            background: #000;
+            background: #000000;
             color: #00ff66;
             justify-content: center;
             align-items: center;
             user-select: none;
             -webkit-user-select: none;
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100dvh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100dvh;
             z-index: 10;
             cursor: pointer;
         }
+
         #crono-prueba-label {
-            position: absolute; top: 25px; color: #a0aec0; font-size: 1.2rem; font-weight: bold;
+            position: absolute;
+            top: 24px;
+            color: #ffffff;
+            background-color: var(--color-prueba);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
         }
-        #crono-display { font-size: 3.8rem; font-family: monospace; font-weight: bold; }
-        #crono-hint { color: #a0aec0; font-size: 1.1rem; margin-top: 20px; text-align: center; padding: 0 20px; }
+
+        #crono-display {
+            font-size: 3.7rem;
+            font-family: monospace;
+            font-weight: bold;
+        }
+
+        #crono-hint {
+            color: #cbd5e0;
+            font-size: 1.05rem;
+            margin-top: 20px;
+            text-align: center;
+            padding: 0 20px;
+        }
+
         .crono-acciones {
             display: none;
             flex-direction: column;
-            gap: 15px;
-            margin-top: 40px;
-            width: 80%;
-            max-width: 300px;
+            gap: 14px;
+            margin-top: 36px;
+            width: 82%;
+            max-width: 310px;
             z-index: 11;
         }
+
         #btn-guardar-tiempo {
-            padding: 16px; background: #3182ce; color: white; border: none;
-            font-size: 1.2rem; font-weight: bold; border-radius: 8px; cursor: pointer;
+            padding: 16px;
+            background: var(--color-prueba);
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            font-size: 1.15rem;
+            font-weight: 800;
+            border-radius: 8px;
+            cursor: pointer;
         }
+
         #btn-reiniciar-crono {
-            padding: 12px; background: #4a5568; color: white; border: none;
-            font-size: 1rem; border-radius: 8px; cursor: pointer;
+            padding: 12px;
+            background: #2d3748;
+            color: #ffffff;
+            border: none;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
         }
 
         /* 4 y 5. REGISTRO CARRERA Y SALTOS */
-        #p-reg-carrera, #p-reg-saltos {
-            background: white; padding: 20px; border-radius: 12px;
+        #p-reg-carrera,
+        #p-reg-saltos {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 14px;
+            border: 2px solid var(--color-prueba);
             justify-content: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            overflow-y: auto;
         }
+
+        #carrera-titulo,
+        #saltos-titulo {
+            text-align: center;
+            margin-top: 0;
+            color: var(--color-prueba);
+            font-size: 1.35rem;
+            font-weight: 800;
+        }
+
         .cuadro-info {
-            background: #e2e8f0; padding: 15px; text-align: center;
-            font-size: 1.8rem; font-family: monospace; font-weight: bold; border-radius: 8px;
-            margin-bottom: 15px; color: #1a202c;
+            background: #f8fafc;
+            border: 2px solid var(--color-prueba);
+            padding: 15px;
+            text-align: center;
+            font-size: 1.8rem;
+            font-family: monospace;
+            font-weight: bold;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            color: var(--color-prueba);
         }
+
         .alerta {
-            color: #e53e3e; font-size: 0.95rem; font-weight: bold;
-            text-align: center; margin-bottom: 10px; min-height: 22px;
+            color: #d31216;
+            font-size: 0.95rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+            min-height: 22px;
         }
+
         .fila-botones {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
         }
-        .btn-siguiente { background: #3182ce; color: white; padding: 16px; border: none; border-radius: 8px; font-weight: bold; font-size: 1.1rem; cursor: pointer; }
-        .btn-finalizar { background: #e53e3e; color: white; padding: 16px; border: none; border-radius: 8px; font-weight: bold; font-size: 1.1rem; cursor: pointer; }
+
+        .btn-siguiente {
+            background: var(--color-prueba);
+            color: #ffffff;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            cursor: pointer;
+        }
+
+        .btn-finalizar {
+            background: #1a202c;
+            color: #ffffff;
+            border: 2px solid var(--color-prueba);
+            padding: 16px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            cursor: pointer;
+        }
+
         .contador-registros {
-            text-align: center; margin-top: 20px; font-size: 0.9rem; color: #718096;
+            text-align: center;
+            margin-top: 18px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--color-prueba);
         }
     </style>
 </head>
 <body>
 
-    <h1 id="titulo">OLIMPIADA EL CHAPARRAL </h1>
+    <header class="cabecera-principal">
+        <img src="logo-olimpiada-el-chaparral.svg" alt="Logo Olimpiada El Chaparral" id="logo-izq" class="logo-cabecera visible">
+        <h1 id="titulo">OLIMPIADA EL CHAPARRAL </h1>
+        <img src="logo-olimpiada-el-chaparral.svg" alt="Logo Olimpiada El Chaparral" id="logo-der" class="logo-cabecera visible">
+    </header>
 
     <!-- 1. INICIO -->
     <div id="p-inicio" class="pantalla activo">
-        <button class="btn-prueba" onclick="seleccionarPrueba('VELOCIDAD', true)">VELOCIDAD</button>
-        <button class="btn-prueba" onclick="seleccionarPrueba('MEDIO FONDO', true)">MEDIO FONDO</button>
-        <button class="btn-prueba" onclick="seleccionarPrueba('LONGITUD', false)">LONGITUD</button>
-        <button class="btn-prueba" onclick="seleccionarPrueba('PIES JUNTOS', false)">PIES JUNTOS</button>
-        <button class="btn-prueba" onclick="seleccionarPrueba('TRIPLE SALTO', false)">TRIPLE SALTO</button>
-        <button class="btn-prueba" onclick="seleccionarPrueba('PESO', false)">PESO</button>
-        <button class="btn-prueba" onclick="seleccionarPrueba('JABALINA', false)">JABALINA</button>
-        <button class="btn-prueba" onclick="seleccionarPrueba('DISCO', false)">DISCO</button>
+        <button class="btn-prueba" style="background-color: #D31216;" onclick="seleccionarPrueba('VELOCIDAD', true, '#D31216', 'velocidad.svg')">VELOCIDAD</button>
+        <button class="btn-prueba" style="background-color: #821810;" onclick="seleccionarPrueba('MEDIO FONDO', true, '#821810', 'mediofondo.svg')">MEDIO FONDO</button>
+        <button class="btn-prueba" style="background-color: #496125;" onclick="seleccionarPrueba('LONGITUD', false, '#496125', 'longitud.svg')">LONGITUD</button>
+        <button class="btn-prueba" style="background-color: #26A537;" onclick="seleccionarPrueba('PIES JUNTOS', false, '#26A537', 'piesjuntos.svg')">PIES JUNTOS</button>
+        <button class="btn-prueba" style="background-color: #0E662F;" onclick="seleccionarPrueba('TRIPLE SALTO', false, '#0E662F', 'triplesalto.svg')">TRIPLE SALTO</button>
+        <button class="btn-prueba" style="background-color: #0B7897;" onclick="seleccionarPrueba('PESO', false, '#0B7897', 'peso.svg')">PESO</button>
+        <button class="btn-prueba" style="background-color: #034D77;" onclick="seleccionarPrueba('JABALINA', false, '#034D77', 'jabalina.svg')">JABALINA</button>
+        <button class="btn-prueba" style="background-color: #1F2B50;" onclick="seleccionarPrueba('DISCO', false, '#1F2B50', 'disco.svg')">DISCO</button>
     </div>
 
     <!-- 2. PREVIA JUEZ -->
     <div id="p-previa" class="pantalla">
-        <h2 id="previa-titulo" style="text-align:center; margin-top:0; margin-bottom:20px; color:#2b6cb0;"></h2>
+        <div class="previa-svg-contenedor">
+            <img id="previa-svg" src="" alt="">
+        </div>
+        <h2 id="previa-titulo"></h2>
         <div class="input-box">
             <label for="nombre-juez">Nombre del Juez:</label>
             <input type="text" id="nombre-juez" placeholder="Introduce tu nombre">
@@ -193,7 +397,7 @@
 
     <!-- 4. REGISTRO CARRERA -->
     <div id="p-reg-carrera" class="pantalla">
-        <h3 id="carrera-titulo" style="text-align:center; margin-top:0;">REGISTRO DE TIEMPO</h3>
+        <h3 id="carrera-titulo">REGISTRO DE TIEMPO</h3>
         <div class="cuadro-info" id="cuadro-tiempo">00:00.00</div>
         <div class="input-box">
             <label for="dorsal-carrera">Dorsal:</label>
@@ -209,7 +413,7 @@
 
     <!-- 5. REGISTRO SALTOS / LANZAMIENTOS -->
     <div id="p-reg-saltos" class="pantalla">
-        <h3 id="saltos-titulo" style="text-align:center; margin-top:0; color:#2b6cb0;"></h3>
+        <h3 id="saltos-titulo"></h3>
         <div class="input-box">
             <label for="dorsal-saltos">Dorsal:</label>
             <input type="number" id="dorsal-saltos" inputmode="numeric" placeholder="Nº de dorsal">
@@ -231,6 +435,7 @@
 
         let pruebaActual = '';
         let esCarrera = false;
+        let colorActual = '#2b6cb0';
         let nombreJuez = '';
         let registros = {};
 
@@ -251,15 +456,30 @@
             'DISCO': 'Instrucciones para Lanzamiento de Disco: Introduce el dorsal y la distancia del lanzamiento válido en metros.'
         };
 
+        function actualizarLogosCabecera(pantallaId) {
+            const mostrarLogos = (pantallaId === 'p-inicio');
+            document.getElementById('logo-izq').classList.toggle('visible', mostrarLogos);
+            document.getElementById('logo-der').classList.toggle('visible', mostrarLogos);
+        }
+
         function cambiarPantalla(id) {
             document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activo'));
             document.getElementById(id).classList.add('activo');
+            actualizarLogosCabecera(id);
         }
 
-        function seleccionarPrueba(prueba, carrera) {
+        function seleccionarPrueba(prueba, carrera, colorHex, archivoSvg) {
             pruebaActual = prueba;
             esCarrera = carrera;
+            colorActual = colorHex;
             registros = {};
+
+            document.documentElement.style.setProperty('--color-prueba', colorHex);
+
+            const imgPrevia = document.getElementById('previa-svg');
+            imgPrevia.src = archivoSvg;
+            imgPrevia.alt = `Logo ${prueba}`;
+
             document.getElementById('previa-titulo').textContent = prueba;
             document.getElementById('texto-explicativo').textContent = textosExplicativos[prueba] || '';
             cambiarPantalla('p-previa');
@@ -433,7 +653,7 @@
         }
 
         async function exportarYTerminar() {
-            const URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbzmUzi80L5FbcxYsA4hB3z3od6rFSS1g1fzvojN1xCG87rNUXbxQlu6XKlnTDe1THy3/exec';
+            const URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycby12CGpYxm0CKpbr-uKMspZWNJyw_IKdxma_VCQSCLvQkFBsV3axRoOuIR_lu2eOZYM/exec';
 
             let lineas = [];
             lineas.push(`Juez:;${nombreJuez}`);
@@ -479,7 +699,6 @@
                 enviadoDrive = false;
             }
 
-            // Descarga local de respaldo después del envío
             const blob = new Blob([contenidoCSV], { type: 'text/csv;charset=utf-8;' });
             const urlLocal = URL.createObjectURL(blob);
             const link = document.createElement('a');
@@ -501,6 +720,7 @@
                 alert('No hubo conexión para subirlo a Google Drive, pero se ha guardado el archivo CSV en el dispositivo para enviarlo manualmente.');
             }
 
+            document.documentElement.style.setProperty('--color-prueba', '#2b6cb0');
             cambiarPantalla('p-inicio');
         }
     </script>
