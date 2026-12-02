@@ -453,6 +453,33 @@
             const juezLimpio = nombreJuez.replace(/\s+/g, '_');
             const nombreArchivo = `${nombrePruebaLimpio}_${juezLimpio}_${fechaArchivo}.csv`;
 
+            const btnFin = document.querySelector('.activo .btn-finalizar');
+            const textoOriginal = btnFin ? btnFin.textContent : 'Finalizar prueba';
+
+            if (btnFin) {
+                btnFin.textContent = 'Enviando a Drive...';
+                btnFin.disabled = true;
+            }
+
+            let enviadoDrive = false;
+
+            try {
+                await fetch(URL_APPS_SCRIPT, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    keepalive: true,
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        nombreArchivo: nombreArchivo,
+                        contenido: contenidoCSV
+                    })
+                });
+                enviadoDrive = true;
+            } catch (error) {
+                enviadoDrive = false;
+            }
+
+            // Descarga local de respaldo después del envío
             const blob = new Blob([contenidoCSV], { type: 'text/csv;charset=utf-8;' });
             const urlLocal = URL.createObjectURL(blob);
             const link = document.createElement('a');
@@ -461,37 +488,20 @@
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-            URL.revokeObjectURL(urlLocal);
+            setTimeout(() => URL.revokeObjectURL(urlLocal), 1000);
 
-            const btnFin = document.querySelector('.activo .btn-finalizar');
-            const textoOriginal = btnFin.textContent;
-
-            try {
-                btnFin.textContent = 'Enviando a Drive...';
-                btnFin.disabled = true;
-
-                await fetch(URL_APPS_SCRIPT, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                        nombreArchivo: nombreArchivo,
-                        contenido: contenidoCSV
-                    })
-                });
-
+            if (btnFin) {
                 btnFin.textContent = textoOriginal;
                 btnFin.disabled = false;
-
-                alert(`¡Listo! Los datos de "${pruebaActual}" se han enviado a Google Drive y se ha guardado una copia en el móvil (${dorsalesOrdenados.length} participantes).`);
-                cambiarPantalla('p-inicio');
-
-            } catch (error) {
-                btnFin.textContent = textoOriginal;
-                btnFin.disabled = false;
-                alert('No hubo conexión para subirlo a Google Drive, pero se ha descargado el archivo CSV en el móvil para enviarlo manualmente.');
-                cambiarPantalla('p-inicio');
             }
+
+            if (enviadoDrive) {
+                alert(`¡Listo! Los datos de "${pruebaActual}" se han enviado a Google Drive y se ha guardado una copia en el dispositivo (${dorsalesOrdenados.length} participantes).`);
+            } else {
+                alert('No hubo conexión para subirlo a Google Drive, pero se ha guardado el archivo CSV en el dispositivo para enviarlo manualmente.');
+            }
+
+            cambiarPantalla('p-inicio');
         }
     </script>
 </body>
