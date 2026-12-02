@@ -100,18 +100,19 @@
             border-radius: 14px;
             border: 2px solid var(--color-prueba);
             box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-            justify-content: space-between;
+            justify-content: flex-start;
             overflow-y: auto;
         }
 
         .previa-svg-contenedor {
             flex: 1;
-            min-height: 90px;
+            min-height: 95px;
             max-height: 220px;
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 4px 0 10px 0;
+            flex-shrink: 0;
         }
 
         .previa-svg-contenedor img {
@@ -162,8 +163,8 @@
             padding: 12px 14px;
             border-radius: 8px;
             margin-bottom: 14px;
-            font-size: 0.95rem;
-            line-height: 1.4;
+            font-size: 0.92rem;
+            line-height: 1.42;
             border-left: 5px solid var(--color-prueba);
             color: #2d3748;
         }
@@ -179,6 +180,7 @@
             cursor: pointer;
             width: 100%;
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
+            flex-shrink: 0;
         }
 
         .btn-volver {
@@ -190,6 +192,7 @@
             font-weight: 600;
             text-decoration: underline;
             cursor: pointer;
+            flex-shrink: 0;
         }
 
         /* 3. CRONÓMETRO */
@@ -270,80 +273,175 @@
         #p-reg-carrera,
         #p-reg-saltos {
             background: #ffffff;
-            padding: 20px;
+            padding: 16px;
             border-radius: 14px;
             border: 2px solid var(--color-prueba);
-            justify-content: center;
+            justify-content: flex-start;
             box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
             overflow-y: auto;
         }
 
-        #carrera-titulo,
-        #saltos-titulo {
-            text-align: center;
-            margin-top: 0;
+        .cabecera-registro {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-shrink: 0;
+        }
+
+        .logo-registro {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .titulo-registro {
+            margin: 0;
             color: var(--color-prueba);
-            font-size: 1.35rem;
+            font-size: 1.2rem;
             font-weight: 800;
+            text-align: center;
         }
 
         .cuadro-info {
             background: #f8fafc;
             border: 2px solid var(--color-prueba);
-            padding: 15px;
+            padding: 12px;
             text-align: center;
-            font-size: 1.8rem;
+            font-size: 1.75rem;
             font-family: monospace;
             font-weight: bold;
             border-radius: 8px;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             color: var(--color-prueba);
         }
 
         .alerta {
             color: #d31216;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: bold;
             text-align: center;
-            margin-bottom: 10px;
-            min-height: 22px;
+            margin-bottom: 8px;
+            min-height: 20px;
         }
 
         .fila-botones {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
-            margin-top: 10px;
+            margin-top: 6px;
+            flex-shrink: 0;
         }
 
         .btn-siguiente {
             background: var(--color-prueba);
             color: #ffffff;
-            padding: 16px;
+            padding: 13px 10px;
             border: none;
             border-radius: 8px;
             font-weight: 800;
-            font-size: 1.05rem;
+            font-size: 1rem;
             cursor: pointer;
+            line-height: 1.2;
         }
 
         .btn-finalizar {
             background: #1a202c;
             color: #ffffff;
             border: 2px solid var(--color-prueba);
-            padding: 16px;
+            padding: 13px 10px;
             border-radius: 8px;
             font-weight: 800;
-            font-size: 1.05rem;
+            font-size: 1rem;
             cursor: pointer;
+            line-height: 1.2;
         }
 
         .contador-registros {
             text-align: center;
-            margin-top: 18px;
-            font-size: 0.95rem;
-            font-weight: 600;
+            margin-top: 12px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
             color: var(--color-prueba);
+            flex-shrink: 0;
+        }
+
+        /* TABLA EDITABLE DE MARCAS */
+        .tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            background: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .tabla-marcas {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+        }
+
+        .tabla-marcas th {
+            background-color: var(--color-prueba);
+            color: #ffffff;
+            padding: 8px 6px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .tabla-marcas td {
+            padding: 6px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .dorsal-celda {
+            font-weight: 800;
+            color: #1a202c;
+            white-space: nowrap;
+        }
+
+        .input-editar-marca {
+            width: 100%;
+            max-width: 110px;
+            padding: 6px 8px;
+            font-size: 0.95rem;
+            font-family: monospace;
+            font-weight: 700;
+            text-align: center;
+            border: 1.5px solid #cbd5e0;
+            border-radius: 6px;
+            color: #1a202c;
+        }
+
+        .input-editar-marca:focus {
+            outline: none;
+            border-color: var(--color-prueba);
+            background-color: #fffbeb;
+        }
+
+        .btn-borrar-fila {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            border-radius: 6px;
+            padding: 5px 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .tabla-vacia {
+            padding: 12px;
+            color: #718096;
+            font-size: 0.88rem;
+            text-align: center;
         }
     </style>
 </head>
@@ -377,9 +475,7 @@
             <label for="nombre-juez">Nombre del Juez:</label>
             <input type="text" id="nombre-juez" placeholder="Introduce tu nombre">
         </div>
-        <div class="explicacion" id="texto-explicativo">
-            [Texto explicativo de la prueba para el juez]
-        </div>
+        <div class="explicacion" id="texto-explicativo"></div>
         <button class="btn-grande" onclick="comenzarPrueba()">Comenzar prueba</button>
         <button class="btn-volver" onclick="cambiarPantalla('p-inicio')">← Volver a selección de prueba</button>
     </div>
@@ -397,7 +493,10 @@
 
     <!-- 4. REGISTRO CARRERA -->
     <div id="p-reg-carrera" class="pantalla">
-        <h3 id="carrera-titulo">REGISTRO DE TIEMPO</h3>
+        <div class="cabecera-registro">
+            <img id="logo-reg-carrera" class="logo-registro" src="" alt="">
+            <h3 id="carrera-titulo" class="titulo-registro">REGISTRO DE TIEMPO</h3>
+        </div>
         <div class="cuadro-info" id="cuadro-tiempo">00:00.00</div>
         <div class="input-box">
             <label for="dorsal-carrera">Dorsal:</label>
@@ -405,15 +504,19 @@
         </div>
         <div class="alerta" id="alerta-carrera"></div>
         <div class="fila-botones">
-            <button class="btn-siguiente" onclick="siguienteCarrera()">Siguiente</button>
-            <button class="btn-finalizar" onclick="finalizarCarrera()">Finalizar prueba</button>
+            <button class="btn-siguiente" onclick="siguienteCarrera()">Guardar y siguiente</button>
+            <button class="btn-finalizar" onclick="finalizarCarrera()">Guardar y finalizar prueba</button>
         </div>
         <div class="contador-registros" id="contador-carrera">Participantes registrados: 0</div>
+        <div class="tabla-contenedor" id="tabla-carrera-contenedor"></div>
     </div>
 
     <!-- 5. REGISTRO SALTOS / LANZAMIENTOS -->
     <div id="p-reg-saltos" class="pantalla">
-        <h3 id="saltos-titulo"></h3>
+        <div class="cabecera-registro">
+            <img id="logo-reg-saltos" class="logo-registro" src="" alt="">
+            <h3 id="saltos-titulo" class="titulo-registro"></h3>
+        </div>
         <div class="input-box">
             <label for="dorsal-saltos">Dorsal:</label>
             <input type="number" id="dorsal-saltos" inputmode="numeric" placeholder="Nº de dorsal">
@@ -424,19 +527,22 @@
         </div>
         <div class="alerta" id="alerta-saltos"></div>
         <div class="fila-botones">
-            <button class="btn-siguiente" onclick="siguienteSaltos()">Siguiente</button>
-            <button class="btn-finalizar" onclick="finalizarSaltos()">Finalizar prueba</button>
+            <button class="btn-siguiente" onclick="siguienteSaltos()">Guardar y siguiente</button>
+            <button class="btn-finalizar" onclick="finalizarSaltos()">Guardar y finalizar prueba</button>
         </div>
         <div class="contador-registros" id="contador-saltos">Participantes registrados: 0</div>
+        <div class="tabla-contenedor" id="tabla-saltos-contenedor"></div>
     </div>
 
     <script>
         document.getElementById('titulo').textContent += new Date().getFullYear();
 
         let pruebaActual = '';
+        let svgActual = '';
         let esCarrera = false;
         let colorActual = '#2b6cb0';
         let nombreJuez = '';
+        // Estructura: { "12": { marcaTexto: "00:14.25", valorNumerico: 14250 } }
         let registros = {};
 
         let cronoEstado = 0;
@@ -446,14 +552,14 @@
         let tiempoFinalMs = 0;
 
         const textosExplicativos = {
-            'VELOCIDAD': 'Instrucciones para Velocidad: Toca la pantalla en el instante de la salida y vuelve a tocar cuando el corredor cruce la línea de meta.',
-            'MEDIO FONDO': 'Instrucciones para Medio Fondo: Toca la pantalla en la salida y detenlo al cruzar la meta en la última vuelta.',
-            'LONGITUD': 'Instrucciones para Salto de Longitud: Introduce el dorsal del participante y la distancia alcanzada en metros.',
-            'PIES JUNTOS': 'Instrucciones para Salto a Pies Juntos: Introduce el dorsal y la marca en metros desde la línea de batida.',
-            'TRIPLE SALTO': 'Instrucciones para Triple Salto: Introduce el dorsal y la distancia total en metros.',
-            'PESO': 'Instrucciones para Lanzamiento de Peso: Introduce el dorsal y la distancia del lanzamiento válido en metros.',
-            'JABALINA': 'Instrucciones para Lanzamiento de Jabalina: Introduce el dorsal y la distancia en metros donde clave la punta.',
-            'DISCO': 'Instrucciones para Lanzamiento de Disco: Introduce el dorsal y la distancia del lanzamiento válido en metros.'
+            'VELOCIDAD': 'Se utiliza el lateral izquierdo del campo de fútbol central, junto a tablón de anuncios y banderas. Un monitor ayudante coloca a los corredores en el córner norte, se coloca una cinta de balizar tensa sobre el suelo como meta, se da la señal al tocar el crono y se para el crono cuando el corredor sobrepase la meta. Pulsar, guardar tiempo, introducir dorsal y dar a siguiente o finalizar si es el último corredor. Se enviará un archivo con todas las marcas al Drive del campamento y además se guardará en descargas del móvil por si no llega bien.',
+            'MEDIO FONDO': 'Se trata de dar una vuelta completa al campo de fútbol central. Mientras se realiza esta prueba no se pueden celebrar a la vez los lanzamientos (si se podrían los saltos ubicándolos en el centro del campo). Se comienza en la esquina sur junto a tablón de anuncios y se llega a esa misma esquina. Cada corredor debe pasar tras los conos de cada esquina. Se suman cinco segundos por cada cono no rebasado correctamente. Pulsar, comenzar prueba, introducir dorsal, marca y dar a siguiente o finalizar si es el último corredor. Se enviará un archivo con todas las marcas al Drive del campamento y además se guardará en descargas del móvil por si no llega bien.',
+            'LONGITUD': 'Se puede hacer en algún lugar del fondo sur del campo de fútbol central en el que pueda haber una distancia para coger carrerilla o por la zona del centro del campo claramente señalizada. El saltador no puede pisar la cinta de comienzo de salto y se mide la última parte del cuerpo que ha hecho contacto con el suelo tras el salto. Pulsar, comenzar prueba, introducir dorsal, marca y dar a siguiente o finalizar si es el último corredor. Se enviará un archivo con todas las marcas al Drive del campamento y además se guardará en descargas del móvil por si no llega bien.',
+            'PIES JUNTOS': 'Se puede hacer en algún lugar del fondo sur del campo de fútbol central que no moleste a otras pruebas o por la zona del centro del campo claramente señalizada. El saltador debe colocarse tras la cinta de comienzo de salto sin pisarla y se mide la última parte del cuerpo que ha hecho contacto con el suelo tras el salto. Pulsar, comenzar prueba, introducir dorsal, marca y dar a siguiente o finalizar si es el último corredor. Se enviará un archivo con todas las marcas al Drive del campamento y además se guardará en descargas del móvil por si no llega bien.',
+            'TRIPLE SALTO': 'Se puede hacer en algún lugar del fondo sur del campo de fútbol central en el que pueda haber una distancia para coger carrerilla o por la zona del centro del campo claramente señalizada. El saltador no puede pisar la cinta de comienzo de salto y se mide la última parte del cuerpo que ha hecho contacto con el suelo tras dar los tres pasos permitidos. Pulsar, comenzar prueba, introducir dorsal, marca y dar a siguiente o finalizar si es el último corredor. Se enviará un archivo con todas las marcas al Drive del campamento y además se guardará en descargas del móvil por si no llega bien.',
+            'PESO': 'Se puede hacer en algún lugar del fondo sur del campo de fútbol central que no moleste a otras pruebas o por la zona del centro del campo claramente señalizada. El lanzador debe lanzar el peso tras la cinta de lanzamiento sin pisarla en ningún momento. Pulsar, comenzar prueba, introducir dorsal, marca y dar a siguiente o finalizar si es el último corredor. Se enviará un archivo con todas las marcas al Drive del campamento y además se guardará en descargas del móvil por si no llega bien.',
+            'JABALINA': 'Se puede hacer en algún lugar del fondo sur del campo de fútbol central que no moleste a otras pruebas o por la zona del centro del campo claramente señalizada. El lanzador debe lanzar la jabalina tras la cinta de lanzamiento sin pisarla en ningún momento. Pulsar, comenzar prueba, introducir dorsal, marca y dar a siguiente o finalizar si es el último corredor. Se enviará un archivo con todas las marcas al Drive del campamento y además se guardará en descargas del móvil por si no llega bien.',
+            'DISCO': 'Se puede hacer en algún lugar del fondo sur del campo de fútbol central que no moleste a otras pruebas o por la zona del centro del campo claramente señalizada. El lanzador debe lanzar el disco tras la cinta de lanzamiento sin pisarla en ningún momento. Pulsar, comenzar prueba, introducir dorsal, marca y dar a siguiente o finalizar si es el último corredor. Se enviará un archivo con todas las marcas al Drive del campamento y además se guardará en descargas del móvil por si no llega bien.'
         };
 
         function actualizarLogosCabecera(pantallaId) {
@@ -470,6 +576,7 @@
 
         function seleccionarPrueba(prueba, carrera, colorHex, archivoSvg) {
             pruebaActual = prueba;
+            svgActual = archivoSvg;
             esCarrera = carrera;
             colorActual = colorHex;
             registros = {};
@@ -479,6 +586,11 @@
             const imgPrevia = document.getElementById('previa-svg');
             imgPrevia.src = archivoSvg;
             imgPrevia.alt = `Logo ${prueba}`;
+
+            document.getElementById('logo-reg-carrera').src = archivoSvg;
+            document.getElementById('logo-reg-carrera').alt = `Logo ${prueba}`;
+            document.getElementById('logo-reg-saltos').src = archivoSvg;
+            document.getElementById('logo-reg-saltos').alt = `Logo ${prueba}`;
 
             document.getElementById('previa-titulo').textContent = prueba;
             document.getElementById('texto-explicativo').textContent = textosExplicativos[prueba] || '';
@@ -492,7 +604,7 @@
                 document.getElementById('nombre-juez').focus();
                 return;
             }
-            actualizarContadores();
+            actualizarTablaYContador();
             if (esCarrera) {
                 document.getElementById('crono-prueba-label').textContent = pruebaActual;
                 resetCrono();
@@ -506,12 +618,49 @@
             }
         }
 
-        function actualizarContadores() {
-            const total = Object.keys(registros).length;
-            document.getElementById('contador-carrera').textContent = `Participantes registrados: ${total}`;
-            document.getElementById('contador-saltos').textContent = `Participantes registrados: ${total}`;
+        /* CONVERSIÓN DE MARCAS */
+        function parsearTiempoTexto(texto) {
+            // Acepta formatos MM:SS.cc, SS.cc o segundos decimales
+            const limpio = texto.trim().replace(',', '.');
+            const partesColon = limpio.split(':');
+
+            if (partesColon.length === 2) {
+                const minutos = parseInt(partesColon[0], 10);
+                const segundos = parseFloat(partesColon[1]);
+                if (isNaN(minutos) || isNaN(segundos) || minutos < 0 || segundos < 0) return null;
+                const ms = Math.round((minutos * 60 + segundos) * 1000);
+                const minFinal = Math.floor(ms / 60000);
+                const segFinal = Math.floor((ms % 60000) / 1000);
+                const cenFinal = Math.floor((ms % 1000) / 10);
+                const textoFormateado =
+                    String(minFinal).padStart(2, '0') + ':' +
+                    String(segFinal).padStart(2, '0') + '.' +
+                    String(cenFinal).padStart(2, '0');
+                return { ms, textoFormateado };
+            } else if (partesColon.length === 1) {
+                const segundos = parseFloat(partesColon[0]);
+                if (isNaN(segundos) || segundos < 0) return null;
+                const ms = Math.round(segundos * 1000);
+                const minFinal = Math.floor(ms / 60000);
+                const segFinal = Math.floor((ms % 60000) / 1000);
+                const cenFinal = Math.floor((ms % 1000) / 10);
+                const textoFormateado =
+                    String(minFinal).padStart(2, '0') + ':' +
+                    String(segFinal).padStart(2, '0') + '.' +
+                    String(cenFinal).padStart(2, '0');
+                return { ms, textoFormateado };
+            }
+            return null;
         }
 
+        function parsearDistanciaTexto(texto) {
+            const limpio = texto.trim().replace(',', '.');
+            const valor = parseFloat(limpio);
+            if (!limpio || isNaN(valor) || valor < 0) return null;
+            return { valor, textoFormateado: limpio.replace('.', ',') };
+        }
+
+        /* LÓGICA DE MEJOR MARCA POR DORSAL */
         function guardarRegistro(dorsal, marcaTexto, valorNumerico) {
             const dorsalLimpio = String(parseInt(dorsal, 10));
 
@@ -529,9 +678,80 @@
                     }
                 }
             }
-            actualizarContadores();
+            actualizarTablaYContador();
         }
 
+        function editarMarcaDesdeTabla(dorsal, nuevoTexto) {
+            if (esCarrera) {
+                const parsed = parsearTiempoTexto(nuevoTexto);
+                if (!parsed) {
+                    alert('Formato de tiempo no válido. Usa MM:SS.cc (ej. 00:12.45).');
+                    actualizarTablaYContador();
+                    return;
+                }
+                registros[dorsal] = {
+                    marcaTexto: parsed.textoFormateado,
+                    valorNumerico: parsed.ms
+                };
+            } else {
+                const parsed = parsearDistanciaTexto(nuevoTexto);
+                if (!parsed) {
+                    alert('Marca numérica no válida. Usa metros (ej. 4,35).');
+                    actualizarTablaYContador();
+                    return;
+                }
+                registros[dorsal] = {
+                    marcaTexto: parsed.textoFormateado,
+                    valorNumerico: parsed.valor
+                };
+            }
+            actualizarTablaYContador();
+        }
+
+        function borrarRegistro(dorsal) {
+            delete registros[dorsal];
+            actualizarTablaYContador();
+        }
+
+        function actualizarTablaYContador() {
+            const dorsalesOrdenados = Object.keys(registros).sort((a, b) => Number(a) - Number(b));
+            const total = dorsalesOrdenados.length;
+
+            document.getElementById('contador-carrera').textContent = `Participantes registrados: ${total}`;
+            document.getElementById('contador-saltos').textContent = `Participantes registrados: ${total}`;
+
+            let htmlTabla = '';
+            if (total === 0) {
+                htmlTabla = '<div class="tabla-vacia">Aún no hay dorsales registrados en esta prueba.</div>';
+            } else {
+                htmlTabla += '<table class="tabla-marcas"><thead><tr><th>Dorsal</th><th>Mejor marca</th><th>Quitar</th></tr></thead><tbody>';
+                dorsalesOrdenados.forEach(dorsal => {
+                    const marcaEscapada = registros[dorsal].marcaTexto.replace(/"/g, '&quot;');
+                    htmlTabla += `
+                        <tr>
+                            <td class="dorsal-celda">#${dorsal}</td>
+                            <td>
+                                <input
+                                    type="text"
+                                    class="input-editar-marca"
+                                    value="${marcaEscapada}"
+                                    onchange="editarMarcaDesdeTabla('${dorsal}', this.value)"
+                                >
+                            </td>
+                            <td>
+                                <button type="button" class="btn-borrar-fila" onclick="borrarRegistro('${dorsal}')" title="Eliminar dorsal">✕</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                htmlTabla += '</tbody></table>';
+            }
+
+            document.getElementById('tabla-carrera-contenedor').innerHTML = htmlTabla;
+            document.getElementById('tabla-saltos-contenedor').innerHTML = htmlTabla;
+        }
+
+        /* LÓGICA CRONÓMETRO */
         function resetCrono() {
             cronoEstado = 0;
             clearInterval(cronoIntervalo);
@@ -590,10 +810,12 @@
             document.getElementById('cuadro-tiempo').textContent = tiempoFinalTexto;
             document.getElementById('dorsal-carrera').value = '';
             document.getElementById('alerta-carrera').textContent = '';
+            actualizarTablaYContador();
             cambiarPantalla('p-reg-carrera');
             setTimeout(() => document.getElementById('dorsal-carrera').focus(), 100);
         }
 
+        /* FLUJO CARRERAS */
         function validarCarrera() {
             const dorsal = document.getElementById('dorsal-carrera').value.trim();
             if (!dorsal || isNaN(dorsal) || parseInt(dorsal, 10) <= 0) {
@@ -618,23 +840,23 @@
             }
         }
 
+        /* FLUJO SALTOS / LANZAMIENTOS */
         function validarSaltos() {
             const dorsal = document.getElementById('dorsal-saltos').value.trim();
-            const marcaRaw = document.getElementById('marca-saltos').value.trim().replace(',', '.');
-            const valorNumerico = parseFloat(marcaRaw);
+            const marcaRaw = document.getElementById('marca-saltos').value.trim();
+            const parsed = parsearDistanciaTexto(marcaRaw);
 
             if (!dorsal || isNaN(dorsal) || parseInt(dorsal, 10) <= 0) {
                 document.getElementById('alerta-saltos').textContent = '⚠️ Debes introducir un número de dorsal válido';
                 return false;
             }
-            if (!marcaRaw || isNaN(valorNumerico) || valorNumerico < 0) {
+            if (!parsed) {
                 document.getElementById('alerta-saltos').textContent = '⚠️ Debes introducir una marca numérica válida';
                 return false;
             }
 
             document.getElementById('alerta-saltos').textContent = '';
-            const marcaFormateada = marcaRaw.replace('.', ',');
-            guardarRegistro(dorsal, marcaFormateada, valorNumerico);
+            guardarRegistro(dorsal, parsed.textoFormateado, parsed.valor);
             return true;
         }
 
@@ -652,8 +874,9 @@
             }
         }
 
+        /* EXPORTACIÓN A GOOGLE DRIVE + COPIA LOCAL */
         async function exportarYTerminar() {
-            const URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycby12CGpYxm0CKpbr-uKMspZWNJyw_IKdxma_VCQSCLvQkFBsV3axRoOuIR_lu2eOZYM/exec';
+            const URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbzmUzi80L5FbcxYsA4hB3z3od6rFSS1g1fzvojN1xCG87rNUXbxQlu6XKlnTDe1THy3/exec';
 
             let lineas = [];
             lineas.push(`Juez:;${nombreJuez}`);
@@ -674,7 +897,7 @@
             const nombreArchivo = `${nombrePruebaLimpio}_${juezLimpio}_${fechaArchivo}.csv`;
 
             const btnFin = document.querySelector('.activo .btn-finalizar');
-            const textoOriginal = btnFin ? btnFin.textContent : 'Finalizar prueba';
+            const textoOriginal = btnFin ? btnFin.textContent : 'Guardar y finalizar prueba';
 
             if (btnFin) {
                 btnFin.textContent = 'Enviando a Drive...';
