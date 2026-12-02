@@ -29,83 +29,50 @@
       font-weight: 900;
       letter-spacing: 0.06em;
       line-height: 1.15;
-      margin: 0 0 clamp(14px, 2.5vh, 28px) 0;
+      margin: 0 0 clamp(12px, 2vh, 24px) 0;
       color: #f8fafc;
       text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
     }
 
-    /* Hexágono regular: altura H = W * (sqrt(3) / 2).
-       Limitamos --hex-w tanto por ancho como por alto disponible para que quepa entero sin solapes. */
-    .hex-stage {
-      --gap: clamp(10px, 1.3vw, 18px);
-      --hex-w: clamp(130px, min(29vw, 37vh), 380px);
-      --hex-h: calc(var(--hex-w) * 0.8660254);
-      position: relative;
-      width: calc(var(--hex-w) * 1.75 + var(--gap) * 2.5);
-      height: calc(var(--hex-h) * 1.5 + var(--gap) * 1.4);
-      max-width: 100%;
-    }
-
-    .hex-link {
-      position: absolute;
-      width: var(--hex-w);
-      height: var(--hex-h);
+    .hex-wrapper {
+      width: 100%;
+      max-width: min(960px, 78vh);
+      flex: 1;
+      max-height: 68dvh;
       display: flex;
       align-items: center;
       justify-content: center;
-      text-decoration: none;
-      color: #0f172a;
-      font-weight: 900;
-      font-size: clamp(0.8rem, calc(var(--hex-w) * 0.065), 1.7rem);
-      letter-spacing: 0.05em;
-      clip-path: polygon(
-        25% 0%,
-        75% 0%,
-        100% 50%,
-        75% 100%,
-        25% 100%,
-        0% 50%
-      );
+    }
+
+    svg.hex-scene {
+      width: 100%;
+      height: 100%;
+      max-height: 68dvh;
+      overflow: visible;
+    }
+
+    .hex-btn {
+      cursor: pointer;
       transition: transform 0.2s ease, filter 0.2s ease;
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+      transform-box: fill-box;
+      transform-origin: center;
     }
 
-    .hex-link:hover {
-      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.5)) brightness(1.06);
-      z-index: 2;
+    .hex-btn:hover {
+      transform: scale(1.03);
+      filter: brightness(1.07) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
     }
 
-    /* Azul: arriba a la izquierda */
-    .hex-llamadas {
-      top: 0;
-      left: 0;
-      background: linear-gradient(135deg, #2589d8 0%, #1665b8 100%);
-    }
-
-    .hex-llamadas:hover {
-      transform: scale(1.025);
-    }
-
-    /* Verde: abajo en el centro, separado en diagonal y horizontal */
-    .hex-olimpiada {
-      top: calc(var(--hex-h) * 0.5 + var(--gap) * 1.15);
-      left: calc(var(--hex-w) * 0.375 + var(--gap) * 1.25);
-      background: linear-gradient(135deg, #43b047 0%, #27882b 100%);
-    }
-
-    .hex-olimpiada:hover {
-      transform: scale(1.025);
-    }
-
-    /* Fucsia / Rosa: arriba a la derecha */
-    .hex-horterisima {
-      top: 0;
-      left: calc(var(--hex-w) * 0.75 + var(--gap) * 2.5);
-      background: linear-gradient(135deg, #f31288 0%, #c9006b 100%);
-    }
-
-    .hex-horterisima:hover {
-      transform: scale(1.025);
+    .hex-label {
+      fill: #0f172a;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-weight: 900;
+      font-size: 32px;
+      letter-spacing: 0.05em;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+      user-select: none;
     }
   </style>
   <link rel="icon" type="image/svg+xml" href="favicon-acme.svg?v=999">
@@ -119,17 +86,58 @@
     <span id="camp-year"></span>
   </h1>
 
-  <nav class="hex-stage" aria-label="Secciones del campamento">
-    <a class="hex-link hex-llamadas" href="https://lupargraf.github.io/campamento/llamadas.html">
-      LLAMADAS
-    </a>
-    <a class="hex-link hex-olimpiada" href="https://lupargraf.github.io/campamento/Olimpiada">
-      OLIMPIADA
-    </a>
-    <a class="hex-link hex-horterisima" href="https://lupargraf.github.io/campamento/PuntosHorterisima.html">
-      HORTERÍSIMA
-    </a>
-  </nav>
+  <div class="hex-wrapper">
+    <!-- viewBox calculado para tres hexágonos regulares (R = 175) con separación clara entre ellos -->
+    <svg class="hex-scene" viewBox="0 0 980 650" role="navigation" aria-label="Secciones del campamento">
+      <defs>
+        <linearGradient id="grad-llamadas" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#2589d8" />
+          <stop offset="100%" stop-color="#1665b8" />
+        </linearGradient>
+        <linearGradient id="grad-olimpiada" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#43b047" />
+          <stop offset="100%" stop-color="#27882b" />
+        </linearGradient>
+        <linearGradient id="grad-horterisima" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f31288" />
+          <stop offset="100%" stop-color="#c9006b" />
+        </linearGradient>
+      </defs>
+
+      <!-- Hexágono 1: LLAMADAS (arriba izquierda) -->
+      <a href="https://lupargraf.github.io/campamento/llamadas.html" aria-label="LLAMADAS">
+        <g class="hex-btn">
+          <polygon
+            points="250,15 402,102.5 402,277.5 250,365 98,277.5 98,102.5"
+            fill="url(#grad-llamadas)"
+          />
+          <text class="hex-label" x="250" y="190">LLAMADAS</text>
+        </g>
+      </a>
+
+      <!-- Hexágono 2: OLIMPIADA (abajo centro) -->
+      <a href="https://lupargraf.github.io/campamento/Olimpiada" aria-label="OLIMPIADA">
+        <g class="hex-btn">
+          <polygon
+            points="490,275 642,362.5 642,537.5 490,625 338,537.5 338,362.5"
+            fill="url(#grad-olimpiada)"
+          />
+          <text class="hex-label" x="490" y="450">OLIMPIADA</text>
+        </g>
+      </a>
+
+      <!-- Hexágono 3: HORTERÍSIMA (arriba derecha) -->
+      <a href="https://lupargraf.github.io/campamento/PuntosHorterisima.html" aria-label="HORTERÍSIMA">
+        <g class="hex-btn">
+          <polygon
+            points="730,15 882,102.5 882,277.5 730,365 578,277.5 578,102.5"
+            fill="url(#grad-horterisima)"
+          />
+          <text class="hex-label" x="730" y="190">HORTERÍSIMA</text>
+        </g>
+      </a>
+    </svg>
+  </div>
 
   <script>
     const currentYear = new Date().getFullYear();
