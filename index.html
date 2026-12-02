@@ -15,37 +15,35 @@
       color: #f8fafc;
       min-height: 100dvh;
       margin: 0;
-      padding: clamp(16px, 3vh, 36px) clamp(12px, 3vw, 32px);
+      padding: clamp(14px, 2.5vh, 28px) clamp(12px, 3vw, 28px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
+      overflow-x: hidden;
     }
 
     h1 {
-      font-size: clamp(1.5rem, 3.8vw, 2.85rem);
+      font-size: clamp(1.45rem, 3.4vw, 2.6rem);
       font-weight: 900;
       letter-spacing: 0.06em;
       line-height: 1.15;
-      margin: 0 0 clamp(18px, 3.5vh, 36px) 0;
+      margin: 0 0 clamp(14px, 2.5vh, 28px) 0;
       color: #f8fafc;
       text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
     }
 
-    /* En un hexágono regular (vertices arriba/abajo, lados inclinados a 60°):
-       si el ancho es W, la altura es W * (sqrt(3)/2) ≈ W * 0.866.
-       El encaje horizontal del centro de un hexágono adyacente es 0.75 * W,
-       y el desplazamiento vertical para encajar en diagonal es 0.5 * H ≈ 0.433 * W. */
+    /* Hexágono regular: altura H = W * (sqrt(3) / 2).
+       Limitamos --hex-w tanto por ancho como por alto disponible para que quepa entero sin solapes. */
     .hex-stage {
-      --hex-w: clamp(150px, min(33vw, 44vh), 430px);
+      --gap: clamp(10px, 1.3vw, 18px);
+      --hex-w: clamp(130px, min(29vw, 37vh), 380px);
       --hex-h: calc(var(--hex-w) * 0.8660254);
-      --gap: clamp(5px, 0.7vw, 12px);
       position: relative;
       width: calc(var(--hex-w) * 1.75 + var(--gap) * 2.5);
-      height: calc(var(--hex-h) * 1.5 + var(--gap) * 1.5);
+      height: calc(var(--hex-h) * 1.5 + var(--gap) * 1.4);
       max-width: 100%;
-      flex-shrink: 0;
     }
 
     .hex-link {
@@ -58,7 +56,7 @@
       text-decoration: none;
       color: #0f172a;
       font-weight: 900;
-      font-size: clamp(0.85rem, calc(var(--hex-w) * 0.068), 1.85rem);
+      font-size: clamp(0.8rem, calc(var(--hex-w) * 0.065), 1.7rem);
       letter-spacing: 0.05em;
       clip-path: polygon(
         25% 0%,
@@ -68,12 +66,12 @@
         25% 100%,
         0% 50%
       );
-      transition: transform 0.22s ease, filter 0.22s ease;
-      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.4));
+      transition: transform 0.2s ease, filter 0.2s ease;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
     }
 
     .hex-link:hover {
-      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.55)) brightness(1.07);
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.5)) brightness(1.06);
       z-index: 2;
     }
 
@@ -85,29 +83,29 @@
     }
 
     .hex-llamadas:hover {
-      transform: scale(1.03);
+      transform: scale(1.025);
     }
 
-    /* Verde: abajo en el centro */
+    /* Verde: abajo en el centro, separado en diagonal y horizontal */
     .hex-olimpiada {
-      top: calc(var(--hex-h) * 0.5 + var(--gap) * 0.866);
-      left: calc(var(--hex-w) * 0.375 + var(--gap) * 0.75);
+      top: calc(var(--hex-h) * 0.5 + var(--gap) * 1.15);
+      left: calc(var(--hex-w) * 0.375 + var(--gap) * 1.25);
       background: linear-gradient(135deg, #43b047 0%, #27882b 100%);
     }
 
     .hex-olimpiada:hover {
-      transform: scale(1.03);
+      transform: scale(1.025);
     }
 
     /* Fucsia / Rosa: arriba a la derecha */
     .hex-horterisima {
       top: 0;
-      left: calc(var(--hex-w) * 0.75 + var(--gap) * 1.5);
+      left: calc(var(--hex-w) * 0.75 + var(--gap) * 2.5);
       background: linear-gradient(135deg, #f31288 0%, #c9006b 100%);
     }
 
     .hex-horterisima:hover {
-      transform: scale(1.03);
+      transform: scale(1.025);
     }
   </style>
   <link rel="icon" type="image/svg+xml" href="favicon-acme.svg?v=999">
