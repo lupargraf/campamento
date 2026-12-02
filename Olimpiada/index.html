@@ -22,18 +22,13 @@
             margin: 0 0 15px 0;
             color: #1a365d;
         }
-        .pantalla {
-            display: none;
-            flex: 1;
-            flex-direction: column;
-        }
-        .activo { display: flex; }
-
+        
         /* INICIO */
         #p-inicio {
             display: grid;
             grid-template-columns: 1fr;
             gap: 10px;
+            flex: 1;
         }
         .btn-prueba {
             background: #2b6cb0;
@@ -47,6 +42,9 @@
 
         /* PREVIA JUEZ */
         #p-previa {
+            display: none;
+            flex: 1;
+            flex-direction: column;
             background: white;
             padding: 20px;
             border-radius: 12px;
@@ -72,8 +70,10 @@
 
         /* CRONOMETRO */
         #p-crono {
+            display: none;
             background: #000;
             color: #00ff66;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             user-select: none;
@@ -90,6 +90,9 @@
 
         /* REGISTRO CARRERA */
         #p-reg-carrera, #p-reg-saltos {
+            display: none;
+            flex: 1;
+            flex-direction: column;
             background: white; padding: 20px; border-radius: 12px;
             justify-content: center;
         }
@@ -114,7 +117,7 @@
     <h1 id="titulo">OLIMPIADA EL CHAPARRAL </h1>
 
     <!-- 1. INICIO -->
-    <div id="p-inicio" class="pantalla activo">
+    <div id="p-inicio">
         <button class="btn-prueba" onclick="seleccionarPrueba('VELOCIDAD', true)">VELOCIDAD</button>
         <button class="btn-prueba" onclick="seleccionarPrueba('MEDIO FONDO', true)">MEDIO FONDO</button>
         <button class="btn-prueba" onclick="seleccionarPrueba('LONGITUD', false)">LONGITUD</button>
@@ -126,7 +129,7 @@
     </div>
 
     <!-- 2. PREVIA JUEZ -->
-    <div id="p-previa" class="pantalla">
+    <div id="p-previa">
         <h2 id="previa-titulo" style="text-align:center; margin-bottom:20px;"></h2>
         <div class="input-box">
             <label>Nombre del Juez:</label>
@@ -139,14 +142,14 @@
     </div>
 
     <!-- 3. CRONOMETRO -->
-    <div id="p-crono" class="pantalla" onclick="toggleCrono(event)">
+    <div id="p-crono" onclick="toggleCrono(event)">
         <div id="crono-display">00:00.00</div>
         <div id="crono-hint">Toca la pantalla para iniciar</div>
         <button id="btn-guardar-tiempo" onclick="guardarTiempoCrono(event)">Guardar tiempo</button>
     </div>
 
     <!-- 4. REGISTRO CARRERA -->
-    <div id="p-reg-carrera" class="pantalla">
+    <div id="p-reg-carrera">
         <h3 style="text-align:center;">REGISTRO DE TIEMPO</h3>
         <div class="cuadro-info" id="cuadro-tiempo">00:00.00</div>
         <div class="input-box">
@@ -161,7 +164,7 @@
     </div>
 
     <!-- 5. REGISTRO SALTOS / LANZAMIENTOS -->
-    <div id="p-reg-saltos" class="pantalla">
+    <div id="p-reg-saltos">
         <h3 id="saltos-titulo" style="text-align:center;"></h3>
         <div class="input-box">
             <label>Dorsal:</label>
@@ -192,9 +195,12 @@
         let cronoIntervalo = null;
         let tiempoFinalTexto = '';
 
-        function cambiarPantalla(id) {
-            document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activo'));
-            document.getElementById(id).classList.add('activo');
+        function ocultarTodas() {
+            document.getElementById('p-inicio').style.display = 'none';
+            document.getElementById('p-previa').style.display = 'none';
+            document.getElementById('p-crono').style.display = 'none';
+            document.getElementById('p-reg-carrera').style.display = 'none';
+            document.getElementById('p-reg-saltos').style.display = 'none';
         }
 
         function seleccionarPrueba(prueba, carrera) {
@@ -203,15 +209,14 @@
             registros = [];
             document.getElementById('previa-titulo').textContent = prueba;
             
-            // Textos explicativos según prueba
             const textos = {
                 'VELOCIDAD': 'Instrucciones para Velocidad: Toca la pantalla al disparo de salida y vuelve a tocar cuando el corredor cruce la meta.',
                 'MEDIO FONDO': 'Instrucciones para Medio Fondo: Controla los pasos por vuelta y detén el crono al cruzar la meta.',
-                // ...
             };
             document.getElementById('texto-explicativo').textContent = textos[prueba] || `Instrucciones para ${prueba}: Introduce el dorsal y la marca obtenida por cada participante.`;
             
-            cambiarPantalla('p-previa');
+            ocultarTodas();
+            document.getElementById('p-previa').style.display = 'flex';
         }
 
         function comenzarPrueba() {
@@ -220,15 +225,16 @@
                 alert('Por favor, introduce el nombre del juez.');
                 return;
             }
+            ocultarTodas();
             if (esCarrera) {
                 resetCrono();
-                cambiarPantalla('p-crono');
+                document.getElementById('p-crono').style.display = 'flex';
             } else {
                 document.getElementById('saltos-titulo').textContent = pruebaActual;
                 document.getElementById('dorsal-saltos').value = '';
                 document.getElementById('marca-saltos').value = '';
                 document.getElementById('alerta-saltos').textContent = '';
-                cambiarPantalla('p-reg-saltos');
+                document.getElementById('p-reg-saltos').style.display = 'flex';
             }
         }
 
@@ -245,7 +251,6 @@
             if (<unsafe_url>e.target.id</unsafe_url> === 'btn-guardar-tiempo') return;
 
             if (cronoEstado === 0) {
-                // Iniciar
                 cronoEstado = 1;
                 cronoInicio = Date.now();
                 document.getElementById('crono-hint').textContent = 'Toca para detener';
@@ -257,7 +262,6 @@
                 }, 10);
 
             } else if (cronoEstado === 1) {
-                // Detener
                 cronoEstado = 2;
                 clearInterval(cronoIntervalo);
                 const transcurrido = Date.now() - cronoInicio;
@@ -285,7 +289,8 @@
             document.getElementById('cuadro-tiempo').textContent = tiempoFinalTexto;
             document.getElementById('dorsal-carrera').value = '';
             document.getElementById('alerta-carrera').textContent = '';
-            cambiarPantalla('p-reg-carrera');
+            ocultarTodas();
+            document.getElementById('p-reg-carrera').style.display = 'flex';
         }
 
         /* FLUJO CARRERAS */
@@ -303,7 +308,8 @@
         function siguienteCarrera() {
             if (validarCarrera()) {
                 resetCrono();
-                cambiarPantalla('p-crono');
+                ocultarTodas();
+                document.getElementById('p-crono').style.display = 'flex';
             }
         }
 
@@ -356,7 +362,8 @@
             document.body.removeChild(link);
 
             alert('Prueba finalizada y archivo exportado correctamente.');
-            cambiarPantalla('p-inicio');
+            ocultarTodas();
+            document.getElementById('p-inicio').style.display = 'grid';
         }
     </script>
 </body>
