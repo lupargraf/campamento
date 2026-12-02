@@ -534,7 +534,7 @@
         <div class="tabla-contenedor" id="tabla-carrera-contenedor"></div>
     </div>
 
-    <!-- 5. REGISTRO SALTOS / LANZAMIENTOS -->
+<!-- 5. REGISTRO SALTOS / LANZAMIENTOS -->
     <div id="p-reg-saltos" class="pantalla">
         <div class="cabecera-registro">
             <img id="logo-reg-saltos" class="logo-registro" src="" alt="">
@@ -549,9 +549,8 @@
             <input type="text" id="marca-saltos" inputmode="decimal" placeholder="Ej: 4,35">
         </div>
         <div class="alerta" id="alerta-saltos"></div>
-        <button type="button" class="btn-guardar-ancho" onclick="guardarRegistroSaltos()">Guardar</button>
         <div class="fila-botones">
-            <button type="button" class="btn-siguiente" onclick="siguienteSaltos()">Siguiente</button>
+            <button type="button" class="btn-siguiente" onclick="guardarRegistroSaltos()">Guardar</button>
             <button type="button" class="btn-finalizar" onclick="finalizarSaltos()">Finalizar prueba</button>
         </div>
         <div class="contador-registros" id="contador-saltos">Participantes registrados: 0</div>
@@ -985,7 +984,7 @@
             document.getElementById('dorsal-saltos').focus();
         }
 
-        function finalizarSaltos() {
+	function finalizarSaltos() {
             const dorsalActual = document.getElementById('dorsal-saltos').value.trim();
             const marcaActual = document.getElementById('marca-saltos').value.trim();
             if (dorsalActual || marcaActual) {
