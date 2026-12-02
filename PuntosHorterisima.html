@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>HORTERÍSIMA 2027</title>
+  <title>HORTERÍSIMA</title>
   <style>
     * {
       box-sizing: border-box;
@@ -323,7 +323,7 @@
 </head>
 <body>
 
-  <h1>HORTERÍSIMA 2027</h1>
+  <h1 id="festival-title">HORTERÍSIMA</h1>
 
   <!-- 1. PANTALLA INICIAL DE CONFIGURACIÓN -->
   <div class="setup-screen" id="setup-screen">
@@ -355,6 +355,11 @@
   </div>
 
   <script>
+    const currentYear = new Date().getFullYear();
+    const festivalTitle = `HORTERÍSIMA ${currentYear}`;
+    document.title = festivalTitle;
+    document.getElementById('festival-title').textContent = festivalTitle;
+
     const colores = [
       "linear-gradient(180deg, #38bdf8 0%, #0284c7 100%)",
       "linear-gradient(180deg, #fb7185 0%, #e11d48 100%)",
@@ -418,7 +423,7 @@
       }
     }
 
-// Renderizar panel izquierdo según la fase activa
+    // Renderizar panel izquierdo según la fase activa
     function renderLeftPanel() {
       panelLeft.innerHTML = '';
 
