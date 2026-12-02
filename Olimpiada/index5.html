@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Olimpiada El Chaparral</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 15px;
+            background-color: #f0f2f5;
+            color: #1a202c;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+        }
+        h1 {
+            font-size: 1.4rem;
+            text-align: center;
+            margin: 0 0 12px 0;
+            color: #1a365d;
+            flex-shrink: 0;
+        }
+        .pantalla {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+        }
+        .activo { 
+            display: flex; 
+        }
+
+        /* 1. INICIO (Solo aplica grid cuando tiene la clase .activo) */
+        #p-inicio.activo {
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: repeat(8, 1fr);
+            gap: 8px;
+        }
+        .btn-prueba {
+            background: #2b6cb0;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.35rem;
+            font-weight: bold;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .btn-prueba:active {
+            background: #2c5282;
+            transform: scale(0.99);
+        }
+
+        /* 2. PREVIA JUEZ */
+        #p-previa {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .input-box {
+            margin-bottom: 15px;
+        }
+        .input-box label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 1.05rem; }
+        .input-box input {
+            width: 100%; padding: 14px; font-size: 1.2rem;
+            border: 2px solid #cbd5e0; border-radius: 8px;
+        }
+        .input-box input:focus {
+            outline: none;
+            border-color: #3182ce;
+        }
+        .explicacion {
+            background: #edf2f7; padding: 15px; border-radius: 8px;
+            margin-bottom: 20px; font-size: 0.95rem; line-height: 1.45;
+            border-left: 4px solid #3182ce;
+        }
+        .btn-grande {
+            background: #38a169; color: white; border: none;
+            padding: 16px; font-size: 1.2rem; font-weight: bold;
+            border-radius: 8px; cursor: pointer; width: 100%;
+        }
+        .btn-volver {
+            background: transparent; color: #718096; border: none;
+            margin-top: 15px; font-size: 1rem; text-decoration: underline; cursor: pointer;
+        }
+
+        /* 3. CRONÓMETRO */
+        #p-crono {
+            background: #000;
+            color: #00ff66;
+            justify-content: center;
+            align-items: center;
+            user-select: none;
+            -webkit-user-select: none;
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100dvh;
+            z-index: 10;
+            cursor: pointer;
+        }
+        #crono-prueba-label {
+            position: absolute; top: 25px; color: #a0aec0; font-size: 1.2rem; font-weight: bold;
+        }
+        #crono-display { font-size: 3.8rem; font-family: monospace; font-weight: bold; }
+        #crono-hint { color: #a0aec0; font-size: 1.1rem; margin-top: 20px; text-align: center; padding: 0 20px; }
+        .crono-acciones {
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 40px;
+            width: 80%;
+            max-width: 300px;
+            z-index: 11;
+        }
+        #btn-guardar-tiempo {
+            padding: 16px; background: #3182ce; color: white; border: none;
+            font-size: 1.2rem; font-weight: bold; border-radius: 8px; cursor: pointer;
+        }
+        #btn-reiniciar-crono {
+            padding: 12px; background: #4a5568; color: white; border: none;
+            font-size: 1rem; border-radius: 8px; cursor: pointer;
+        }
+
+        /* 4 y 5. REGISTRO CARRERA Y SALTOS */
+        #p-reg-carrera, #p-reg-saltos {
+            background: white; padding: 20px; border-radius: 12px;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .cuadro-info {
+            background: #e2e8f0; padding: 15px; text-align: center;
+            font-size: 1.8rem; font-family: monospace; font-weight: bold; border-radius: 8px;
+            margin-bottom: 15px; color: #1a202c;
+        }
+        .alerta {
+            color: #e53e3e; font-size: 0.95rem; font-weight: bold;
+            text-align: center; margin-bottom: 10px; min-height: 22px;
+        }
+        .fila-botones {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;
+        }
+        .btn-siguiente { background: #3182ce; color: white; padding: 16px; border: none; border-radius: 8px; font-weight: bold; font-size: 1.1rem; cursor: pointer; }
+        .btn-finalizar { background: #e53e3e; color: white; padding: 16px; border: none; border-radius: 8px; font-weight: bold; font-size: 1.1rem; cursor: pointer; }
+        .contador-registros {
+            text-align: center; margin-top: 20px; font-size: 0.9rem; color: #718096;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="titulo">OLIMPIADA EL CHAPARRAL </h1>
+
+    <!-- 1. INICIO -->
+    <div id="p-inicio" class="pantalla activo">
+        <button class="btn-prueba" onclick="seleccionarPrueba('VELOCIDAD', true)">VELOCIDAD</button>
+        <button class="btn-prueba" onclick="seleccionarPrueba('MEDIO FONDO', true)">MEDIO FONDO</button>
+        <button class="btn-prueba" onclick="seleccionarPrueba('LONGITUD', false)">LONGITUD</button>
+        <button class="btn-prueba" onclick="seleccionarPrueba('PIES JUNTOS', false)">PIES JUNTOS</button>
+        <button class="btn-prueba" onclick="seleccionarPrueba('TRIPLE SALTO', false)">TRIPLE SALTO</button>
+        <button class="btn-prueba" onclick="seleccionarPrueba('PESO', false)">PESO</button>
+        <button class="btn-prueba" onclick="seleccionarPrueba('JABALINA', false)">JABALINA</button>
+        <button class="btn-prueba" onclick="seleccionarPrueba('DISCO', false)">DISCO</button>
+    </div>
+
+    <!-- 2. PREVIA JUEZ -->
+    <div id="p-previa" class="pantalla">
+        <h2 id="previa-titulo" style="text-align:center; margin-top:0; margin-bottom:20px; color:#2b6cb0;"></h2>
+        <div class="input-box">
+            <label for="nombre-juez">Nombre del Juez:</label>
+            <input type="text" id="nombre-juez" placeholder="Introduce tu nombre">
+        </div>
+        <div class="explicacion" id="texto-explicativo">
+            [Texto explicativo de la prueba para el juez]
+        </div>
+        <button class="btn-grande" onclick="comenzarPrueba()">Comenzar prueba</button>
+        <button class="btn-volver" onclick="cambiarPantalla('p-inicio')">← Volver a selección de prueba</button>
+    </div>
+
+    <!-- 3. CRONÓMETRO -->
+    <div id="p-crono" class="pantalla" onclick="toggleCrono(event)">
+        <div id="crono-prueba-label"></div>
+        <div id="crono-display">00:00.00</div>
+        <div id="crono-hint">Toca cualquier parte de la pantalla para iniciar</div>
+        <div class="crono-acciones" id="crono-acciones">
+            <button id="btn-guardar-tiempo" onclick="guardarTiempoCrono(event)">Guardar tiempo</button>
+            <button id="btn-reiniciar-crono" onclick="reiniciarCronoManual(event)">Descartar y poner a cero</button>
+        </div>
+    </div>
+
+    <!-- 4. REGISTRO CARRERA -->
+    <div id="p-reg-carrera" class="pantalla">
+        <h3 id="carrera-titulo" style="text-align:center; margin-top:0;">REGISTRO DE TIEMPO</h3>
+        <div class="cuadro-info" id="cuadro-tiempo">00:00.00</div>
+        <div class="input-box">
+            <label for="dorsal-carrera">Dorsal:</label>
+            <input type="number" id="dorsal-carrera" inputmode="numeric" placeholder="Nº de dorsal">
+        </div>
+        <div class="alerta" id="alerta-carrera"></div>
+        <div class="fila-botones">
+            <button class="btn-siguiente" onclick="siguienteCarrera()">Siguiente</button>
+            <button class="btn-finalizar" onclick="finalizarCarrera()">Finalizar prueba</button>
+        </div>
+        <div class="contador-registros" id="contador-carrera">Participantes registrados: 0</div>
+    </div>
+
+    <!-- 5. REGISTRO SALTOS / LANZAMIENTOS -->
+    <div id="p-reg-saltos" class="pantalla">
+        <h3 id="saltos-titulo" style="text-align:center; margin-top:0; color:#2b6cb0;"></h3>
+        <div class="input-box">
+            <label for="dorsal-saltos">Dorsal:</label>
+            <input type="number" id="dorsal-saltos" inputmode="numeric" placeholder="Nº de dorsal">
+        </div>
+        <div class="input-box">
+            <label for="marca-saltos">Marca (metros):</label>
+            <input type="text" id="marca-saltos" inputmode="decimal" placeholder="Ej: 4.35">
+        </div>
+        <div class="alerta" id="alerta-saltos"></div>
+        <div class="fila-botones">
+            <button class="btn-siguiente" onclick="siguienteSaltos()">Siguiente</button>
+            <button class="btn-finalizar" onclick="finalizarSaltos()">Finalizar prueba</button>
+        </div>
+        <div class="contador-registros" id="contador-saltos">Participantes registrados: 0</div>
+    </div>
+
+    <script>
+        // Año actual automático
+        document.getElementById('titulo').textContent += new Date().getFullYear();
+
+        let pruebaActual = '';
+        let esCarrera = false;
+        let nombreJuez = '';
+        // Almacenamos un objeto por dorsal: { "12": { marcaTexto: "00:14.25", valorNumerico: 14250 } }
+        let registros = {}; 
+
+        // Variables Crono
+        let cronoEstado = 0; // 0: detenido a cero, 1: corriendo, 2: parado con tiempo
+        let cronoInicio = 0;
+        let cronoIntervalo = null;
+        let tiempoFinalTexto = '00:00.00';
+        let tiempoFinalMs = 0;
+
+        // Textos explicativos (puedes rellenar aquí los definitivos cuando los tengas)
+        const textosExplicativos = {
+            'VELOCIDAD': 'Instrucciones para Velocidad: Toca la pantalla en el instante de la salida y vuelve a tocar cuando el corredor cruce la línea de meta.',
+            'MEDIO FONDO': 'Instrucciones para Medio Fondo: Toca la pantalla en la salida y detenlo al cruzar la meta en la última vuelta.',
+            'LONGITUD': 'Instrucciones para Salto de Longitud: Introduce el dorsal del participante y la distancia alcanzada en metros.',
+            'PIES JUNTOS': 'Instrucciones para Salto a Pies Juntos: Introduce el dorsal y la marca en metros desde la línea de batida.',
+            'TRIPLE SALTO': 'Instrucciones para Triple Salto: Introduce el dorsal y la distancia total en metros.',
+            'PESO': 'Instrucciones para Lanzamiento de Peso: Introduce el dorsal y la distancia del lanzamiento válido en metros.',
+            'JABALINA': 'Instrucciones para Lanzamiento de Jabalina: Introduce el dorsal y la distancia en metros donde clave la punta.',
+            'DISCO': 'Instrucciones para Lanzamiento de Disco: Introduce el dorsal y la distancia del lanzamiento válido en metros.'
+        };
+
+        function cambiarPantalla(id) {
+            document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activo'));
+            document.getElementById(id).classList.add('activo');
+        }
+
+        function seleccionarPrueba(prueba, carrera) {
+            pruebaActual = prueba;
+            esCarrera = carrera;
+            registros = {};
+            document.getElementById('previa-titulo').textContent = prueba;
+            document.getElementById('texto-explicativo').textContent = textosExplicativos[prueba] || '';
+            cambiarPantalla('p-previa');
+        }
+
+        function comenzarPrueba() {
+            nombreJuez = document.getElementById('nombre-juez').value.trim();
+            if (!nombreJuez) {
+                alert('Por favor, introduce el nombre del juez antes de comenzar.');
+                document.getElementById('nombre-juez').focus();
+                return;
+            }
+            actualizarContadores();
+            if (esCarrera) {
+                document.getElementById('crono-prueba-label').textContent = pruebaActual;
+                resetCrono();
+                cambiarPantalla('p-crono');
+            } else {
+                document.getElementById('saltos-titulo').textContent = pruebaActual;
+                document.getElementById('dorsal-saltos').value = '';
+                document.getElementById('marca-saltos').value = '';
+                document.getElementById('alerta-saltos').textContent = '';
+                cambiarPantalla('p-reg-saltos');
+            }
+        }
+
+        function actualizarContadores() {
+            const total = Object.keys(registros).length;
+            document.getElementById('contador-carrera').textContent = `Participantes registrados: ${total}`;
+            document.getElementById('contador-saltos').textContent = `Participantes registrados: ${total}`;
+        }
+
+        /* LÓGICA DE MEJOR MARCA POR DORSAL */
+        function guardarRegistro(dorsal, marcaTexto, valorNumerico) {
+            // Normalizamos el dorsal (ej. "05" -> "5")
+            const dorsalLimpio = String(parseInt(dorsal, 10));
+
+            if (!registros[dorsalLimpio]) {
+                // Primer intento de este dorsal
+                registros[dorsalLimpio] = { marcaTexto, valorNumerico };
+            } else {
+                // Ya tiene marca previa: comprobar si mejora
+                const marcaAnterior = registros[dorsalLimpio].valorNumerico;
+                if (esCarrera) {
+                    // En carreras mejora si el tiempo (ms) es MENOR
+                    if (valorNumerico < marcaAnterior) {
+                        registros[dorsalLimpio] = { marcaTexto, valorNumerico };
+                    }
+                } else {
+                    // En saltos/lanzamientos mejora si la distancia es MAYOR
+                    if (valorNumerico > marcaAnterior) {
+                        registros[dorsalLimpio] = { marcaTexto, valorNumerico };
+                    }
+                }
+            }
+            actualizarContadores();
+        }
+
+        /* LÓGICA CRONÓMETRO */
+        function resetCrono() {
+            cronoEstado = 0;
+            clearInterval(cronoIntervalo);
+            tiempoFinalMs = 0;
+            tiempoFinalTexto = '00:00.00';
+            document.getElementById('crono-display').textContent = '00:00.00';
+            document.getElementById('crono-hint').textContent = 'Toca cualquier parte de la pantalla para iniciar';
+            document.getElementById('crono-acciones').style.display = 'none';
+        }
+
+        function toggleCrono(e) {
+            // Evitar que al pulsar los botones se dispare el toque de pantalla
+            if (e.target.tagName === 'BUTTON') return;
+
+            if (cronoEstado === 0) {
+                // Iniciar
+                cronoEstado = 1;
+                cronoInicio = Date.now();
+                document.getElementById('crono-hint').textContent = 'Toca la pantalla para detener';
+                document.getElementById('crono-acciones').style.display = 'none';
+                
+                cronoIntervalo = setInterval(() => {
+                    tiempoFinalMs = Date.now() - cronoInicio;
+                    actualizarDisplayCrono(tiempoFinalMs);
+                }, 10);
+
+            } else if (cronoEstado === 1) {
+                // Detener
+                cronoEstado = 2;
+                clearInterval(cronoIntervalo);
+                tiempoFinalMs = Date.now() - cronoInicio;
+                actualizarDisplayCrono(tiempoFinalMs);
+                document.getElementById('crono-hint').textContent = 'Cronómetro detenido';
+                document.getElementById('crono-acciones').style.display = 'flex';
+            }
+        }
+
+        function reiniciarCronoManual(e) {
+            e.stopPropagation();
+            resetCrono();
+        }
+
+        function actualizarDisplayCrono(ms) {
+            const minutos = Math.floor(ms / 60000);
+            const segundos = Math.floor((ms % 60000) / 1000);
+            const centesimas = Math.floor((ms % 1000) / 10);
+
+            tiempoFinalTexto = 
+                String(minutos).padStart(2, '0') + ':' +
+                String(segundos).padStart(2, '0') + '.' +
+                String(centesimas).padStart(2, '0');
+            
+            document.getElementById('crono-display').textContent = tiempoFinalTexto;
+        }
+
+        function guardarTiempoCrono(e) {
+            e.stopPropagation();
+            document.getElementById('carrera-titulo').textContent = `REGISTRO - ${pruebaActual}`;
+            document.getElementById('cuadro-tiempo').textContent = tiempoFinalTexto;
+            document.getElementById('dorsal-carrera').value = '';
+            document.getElementById('alerta-carrera').textContent = '';
+            cambiarPantalla('p-reg-carrera');
+            setTimeout(() => document.getElementById('dorsal-carrera').focus(), 100);
+        }
+
+        /* FLUJO CARRERAS */
+        function validarCarrera() {
+            const dorsal = document.getElementById('dorsal-carrera').value.trim();
+            if (!dorsal || isNaN(dorsal) || parseInt(dorsal, 10) <= 0) {
+                document.getElementById('alerta-carrera').textContent = '⚠️ Debes introducir un número de dorsal válido';
+                return false;
+            }
+            document.getElementById('alerta-carrera').textContent = '';
+            guardarRegistro(dorsal, tiempoFinalTexto, tiempoFinalMs);
+            return true;
+        }
+
+        function siguienteCarrera() {
+            if (validarCarrera()) {
+                resetCrono();
+                cambiarPantalla('p-crono');
+            }
+        }
+
+        function finalizarCarrera() {
+            if (validarCarrera()) {
+                exportarYTerminar();
+            }
+        }
+
+        /* FLUJO SALTOS / LANZAMIENTOS */
+        function validarSaltos() {
+            const dorsal = document.getElementById('dorsal-saltos').value.trim();
+            const marcaRaw = document.getElementById('marca-saltos').value.trim().replace(',', '.');
+            const valorNumerico = parseFloat(marcaRaw);
+
+            if (!dorsal || isNaN(dorsal) || parseInt(dorsal, 10) <= 0) {
+                document.getElementById('alerta-saltos').textContent = '⚠️ Debes introducir un número de dorsal válido';
+                return false;
+            }
+            if (!marcaRaw || isNaN(valorNumerico) || valorNumerico < 0) {
+                document.getElementById('alerta-saltos').textContent = '⚠️ Debes introducir una marca numérica válida';
+                return false;
+            }
+
+            document.getElementById('alerta-saltos').textContent = '';
+            // Guardamos la marca con coma decimal para que Excel en español la reconozca como número directamente
+            const marcaFormateada = marcaRaw.replace('.', ',');
+            guardarRegistro(dorsal, marcaFormateada, valorNumerico);
+            return true;
+        }
+
+        function siguienteSaltos() {
+            if (validarSaltos()) {
+                document.getElementById('dorsal-saltos').value = '';
+                document.getElementById('marca-saltos').value = '';
+                document.getElementById('dorsal-saltos').focus();
+            }
+        }
+
+        function finalizarSaltos() {
+            if (validarSaltos()) {
+                exportarYTerminar();
+            }
+        }
+
+        /* EXPORTACIÓN CSV COMPATIBLE CON EXCEL */
+        function exportarYTerminar() {
+            // Cabecera con metadatos de Juez y Prueba + columnas Dorsal y Marca
+            let lineas = [];
+            lineas.push(`Juez:;${nombreJuez}`);
+            lineas.push(`Prueba:;${pruebaActual}`);
+            lineas.push(`Fecha:;${new Date().toLocaleDateString('es-ES')}`);
+            lineas.push(''); // Línea en blanco separadora
+            lineas.push('Dorsal;Marca');
+
+            // Ordenar por dorsal de menor a mayor
+            const dorsalesOrdenados = Object.keys(registros).sort((a, b) => Number(a) - Number(b));
+            
+            dorsalesOrdenados.forEach(dorsal => {
+                lineas.push(`${dorsal};${registros[dorsal].marcaTexto}`);
+            });
+
+            // \uFEFF añade el BOM UTF-8 para que Excel abra tildes y eñes correctamente
+            const contenidoCSV = '\uFEFF' + lineas.join('\n');
+            const blob = new Blob([contenidoCSV], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+            const fechaArchivo = new Date().toISOString().slice(0, 10);
+            const nombrePruebaLimpio = pruebaActual.replace(/\s+/g, '_');
+            
+            link.href = url;
+            link.download = `${nombrePruebaLimpio}_${fechaArchivo}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            alert(`Prueba "${pruebaActual}" finalizada. Se ha descargado el archivo con ${dorsalesOrdenados.length} participantes.`);
+            cambiarPantalla('p-inicio');
+        }
+    </script>
+</body>
+</html>
