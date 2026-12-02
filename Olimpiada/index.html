@@ -133,20 +133,20 @@
         }
 
         .input-box {
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .input-box label {
             display: block;
             font-weight: 700;
-            margin-bottom: 5px;
-            font-size: 1rem;
+            margin-bottom: 4px;
+            font-size: 0.98rem;
             color: var(--color-prueba);
         }
 
         .input-box input {
             width: 100%;
-            padding: 12px 14px;
+            padding: 11px 13px;
             font-size: 1.15rem;
             border: 2px solid #cbd5e0;
             border-radius: 8px;
@@ -273,7 +273,7 @@
         #p-reg-carrera,
         #p-reg-saltos {
             background: #ffffff;
-            padding: 16px;
+            padding: 14px 16px;
             border-radius: 14px;
             border: 2px solid var(--color-prueba);
             justify-content: flex-start;
@@ -286,15 +286,15 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            margin-bottom: 12px;
+            gap: 6px;
+            margin-bottom: 10px;
             flex-shrink: 0;
         }
 
         .logo-registro {
             width: 50%;
             max-width: 240px;
-            max-height: 110px;
+            max-height: 105px;
             height: auto;
             object-fit: contain;
             display: block;
@@ -304,7 +304,7 @@
         .titulo-registro {
             margin: 0;
             color: var(--color-prueba);
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             font-weight: 800;
             text-align: center;
         }
@@ -312,37 +312,55 @@
         .cuadro-info {
             background: #f8fafc;
             border: 2px solid var(--color-prueba);
-            padding: 12px;
+            padding: 10px;
             text-align: center;
-            font-size: 1.75rem;
+            font-size: 1.6rem;
             font-family: monospace;
             font-weight: bold;
             border-radius: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             color: var(--color-prueba);
         }
 
         .alerta {
             color: #d31216;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             font-weight: bold;
             text-align: center;
             margin-bottom: 8px;
-            min-height: 20px;
+            min-height: 18px;
+        }
+
+        .btn-guardar-ancho {
+            width: 100%;
+            background: var(--color-prueba);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
+            flex-shrink: 0;
+        }
+
+        .btn-guardar-ancho:active {
+            filter: brightness(0.92);
         }
 
         .fila-botones {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
-            margin-top: 6px;
+            margin-top: 10px;
             flex-shrink: 0;
         }
 
         .btn-siguiente {
-            background: var(--color-prueba);
+            background: #2b6cb0;
             color: #ffffff;
-            padding: 13px 10px;
+            padding: 12px 10px;
             border: none;
             border-radius: 8px;
             font-weight: 800;
@@ -355,7 +373,7 @@
             background: #1a202c;
             color: #ffffff;
             border: 2px solid var(--color-prueba);
-            padding: 13px 10px;
+            padding: 12px 10px;
             border-radius: 8px;
             font-weight: 800;
             font-size: 1rem;
@@ -365,9 +383,9 @@
 
         .contador-registros {
             text-align: center;
-            margin-top: 12px;
+            margin-top: 10px;
             margin-bottom: 8px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 700;
             color: var(--color-prueba);
             flex-shrink: 0;
@@ -386,35 +404,28 @@
         .tabla-marcas {
             width: 100%;
             border-collapse: collapse;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
         }
 
         .tabla-marcas th {
             background-color: var(--color-prueba);
             color: #ffffff;
-            padding: 8px 6px;
+            padding: 7px 5px;
             text-align: center;
             font-weight: 700;
         }
 
         .tabla-marcas td {
-            padding: 6px;
+            padding: 5px;
             border-top: 1px solid #e2e8f0;
             text-align: center;
             vertical-align: middle;
         }
 
-        .dorsal-celda {
-            font-weight: 800;
-            color: #1a202c;
-            white-space: nowrap;
-        }
-
-        .input-editar-marca {
+        .input-editar-celda {
             width: 100%;
-            max-width: 110px;
-            padding: 6px 8px;
-            font-size: 0.95rem;
+            padding: 6px 6px;
+            font-size: 0.92rem;
             font-family: monospace;
             font-weight: 700;
             text-align: center;
@@ -423,7 +434,15 @@
             color: #1a202c;
         }
 
-        .input-editar-marca:focus {
+        .input-editar-dorsal {
+            max-width: 76px;
+        }
+
+        .input-editar-marca {
+            max-width: 105px;
+        }
+
+        .input-editar-celda:focus {
             outline: none;
             border-color: var(--color-prueba);
             background-color: #fffbeb;
@@ -446,10 +465,7 @@
             font-size: 0.88rem;
             text-align: center;
         }
-    
-</style>
-    <link rel="icon" type="image/png+xml" href="favicon_olimpiada.png">
-    <link rel="apple-touch-icon" href="favicon_olimpiada.png">
+    </style>
 </head>
 <body>
 
@@ -503,15 +519,16 @@
             <img id="logo-reg-carrera" class="logo-registro" src="" alt="">
             <h3 id="carrera-titulo" class="titulo-registro">REGISTRO DE TIEMPO</h3>
         </div>
-        <div class="cuadro-info" id="cuadro-tiempo">00:00.00</div>
+        <div class="cuadro-info" id="cuadro-tiempo">0,00</div>
         <div class="input-box">
             <label for="dorsal-carrera">Dorsal:</label>
             <input type="number" id="dorsal-carrera" inputmode="numeric" placeholder="Nº de dorsal">
         </div>
         <div class="alerta" id="alerta-carrera"></div>
+        <button type="button" class="btn-guardar-ancho" onclick="guardarRegistroCarrera()">Guardar</button>
         <div class="fila-botones">
-            <button class="btn-siguiente" onclick="siguienteCarrera()">Guardar y siguiente</button>
-            <button class="btn-finalizar" onclick="finalizarCarrera()">Guardar y finalizar prueba</button>
+            <button type="button" class="btn-siguiente" onclick="siguienteCarrera()">Siguiente</button>
+            <button type="button" class="btn-finalizar" onclick="finalizarCarrera()">Finalizar prueba</button>
         </div>
         <div class="contador-registros" id="contador-carrera">Participantes registrados: 0</div>
         <div class="tabla-contenedor" id="tabla-carrera-contenedor"></div>
@@ -529,18 +546,22 @@
         </div>
         <div class="input-box">
             <label for="marca-saltos">Marca (metros):</label>
-            <input type="text" id="marca-saltos" inputmode="decimal" placeholder="Ej: 4.35">
+            <input type="text" id="marca-saltos" inputmode="decimal" placeholder="Ej: 4,35">
         </div>
         <div class="alerta" id="alerta-saltos"></div>
+        <button type="button" class="btn-guardar-ancho" onclick="guardarRegistroSaltos()">Guardar</button>
         <div class="fila-botones">
-            <button class="btn-siguiente" onclick="siguienteSaltos()">Guardar y siguiente</button>
-            <button class="btn-finalizar" onclick="finalizarSaltos()">Guardar y finalizar prueba</button>
+            <button type="button" class="btn-siguiente" onclick="siguienteSaltos()">Siguiente</button>
+            <button type="button" class="btn-finalizar" onclick="finalizarSaltos()">Finalizar prueba</button>
         </div>
         <div class="contador-registros" id="contador-saltos">Participantes registrados: 0</div>
         <div class="tabla-contenedor" id="tabla-saltos-contenedor"></div>
     </div>
 
     <script>
+        const URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbzmUzi80L5FbcxYsA4hB3z3od6rFSS1g1fzvojN1xCG87rNUXbxQlu6XKlnTDe1THy3/exec';
+        const CLAVE_RESPALDO = 'olimpiada_chaparral_respaldo_v1';
+
         document.getElementById('titulo').textContent += new Date().getFullYear();
 
         let pruebaActual = '';
@@ -548,14 +569,15 @@
         let esCarrera = false;
         let colorActual = '#2b6cb0';
         let nombreJuez = '';
-        // Estructura: { "12": { marcaTexto: "00:14.25", valorNumerico: 14250 } }
+        // Estructura: { "12": { marcaTexto: "74,23", valorNumerico: 74.23 } }
         let registros = {};
 
         let cronoEstado = 0;
         let cronoInicio = 0;
         let cronoIntervalo = null;
-        let tiempoFinalTexto = '00:00.00';
-        let tiempoFinalMs = 0;
+        let tiempoCronoDisplay = '00:00.00';
+        let tiempoSegundosTexto = '0,00';
+        let tiempoSegundosNum = 0;
 
         const textosExplicativos = {
             'VELOCIDAD': 'Se utiliza el lateral izquierdo del campo de fútbol central, junto a tablón de anuncios y banderas. Un monitor ayudante coloca a los corredores en el córner norte, se coloca una cinta de balizar tensa sobre el suelo como meta, se da la señal al tocar el crono y se para el crono cuando el corredor sobrepase la meta. Pulsar, guardar tiempo, introducir dorsal y dar a siguiente o finalizar si es el último corredor. Se enviará un archivo con todas las marcas al Drive del campamento y además se guardará en descargas del móvil por si no llega bien.',
@@ -567,6 +589,21 @@
             'JABALINA': 'Se puede hacer en algún lugar del fondo sur del campo de fútbol central que no moleste a otras pruebas o por la zona del centro del campo claramente señalizada. El lanzador debe lanzar la jabalina tras la cinta de lanzamiento sin pisarla en ningún momento. Pulsar, comenzar prueba, introducir dorsal, marca y dar a siguiente o finalizar si es el último corredor. Se enviará un archivo con todas las marcas al Drive del campamento y además se guardará en descargas del móvil por si no llega bien.',
             'DISCO': 'Se puede hacer en algún lugar del fondo sur del campo de fútbol central que no moleste a otras pruebas o por la zona del centro del campo claramente señalizada. El lanzador debe lanzar el disco tras la cinta de lanzamiento sin pisarla en ningún momento. Pulsar, comenzar prueba, introducir dorsal, marca y dar a siguiente o finalizar si es el último corredor. Se enviará un archivo con todas las marcas al Drive del campamento y además se guardará en descargas del móvil por si no llega bien.'
         };
+
+        function guardarRespaldoLocal() {
+            try {
+                const payload = {
+                    fechaGuardado: new Date().toISOString(),
+                    juez: nombreJuez,
+                    prueba: pruebaActual,
+                    esCarrera: esCarrera,
+                    registros: registros
+                };
+                localStorage.setItem(CLAVE_RESPALDO, JSON.stringify(payload));
+            } catch (e) {
+                // Ignorar si el almacenamiento local está lleno o bloqueado
+            }
+        }
 
         function actualizarLogosCabecera(pantallaId) {
             const mostrarLogos = (pantallaId === 'p-inicio');
@@ -610,6 +647,7 @@
                 document.getElementById('nombre-juez').focus();
                 return;
             }
+            guardarRespaldoLocal();
             actualizarTablaYContador();
             if (esCarrera) {
                 document.getElementById('crono-prueba-label').textContent = pruebaActual;
@@ -624,51 +662,60 @@
             }
         }
 
-        /* CONVERSIÓN DE MARCAS */
-        function parsearTiempoTexto(texto) {
-            // Acepta formatos MM:SS.cc, SS.cc o segundos decimales
-            const limpio = texto.trim().replace(',', '.');
-            const partesColon = limpio.split(':');
-
-            if (partesColon.length === 2) {
-                const minutos = parseInt(partesColon[0], 10);
-                const segundos = parseFloat(partesColon[1]);
-                if (isNaN(minutos) || isNaN(segundos) || minutos < 0 || segundos < 0) return null;
-                const ms = Math.round((minutos * 60 + segundos) * 1000);
-                const minFinal = Math.floor(ms / 60000);
-                const segFinal = Math.floor((ms % 60000) / 1000);
-                const cenFinal = Math.floor((ms % 1000) / 10);
-                const textoFormateado =
-                    String(minFinal).padStart(2, '0') + ':' +
-                    String(segFinal).padStart(2, '0') + '.' +
-                    String(cenFinal).padStart(2, '0');
-                return { ms, textoFormateado };
-            } else if (partesColon.length === 1) {
-                const segundos = parseFloat(partesColon[0]);
-                if (isNaN(segundos) || segundos < 0) return null;
-                const ms = Math.round(segundos * 1000);
-                const minFinal = Math.floor(ms / 60000);
-                const segFinal = Math.floor((ms % 60000) / 1000);
-                const cenFinal = Math.floor((ms % 1000) / 10);
-                const textoFormateado =
-                    String(minFinal).padStart(2, '0') + ':' +
-                    String(segFinal).padStart(2, '0') + '.' +
-                    String(cenFinal).padStart(2, '0');
-                return { ms, textoFormateado };
-            }
-            return null;
+        /* CONVERSIÓN DE MARCAS A FORMATO NUMÉRICO CON COMA */
+        function formatearSegundosComa(totalSegundos) {
+            const redondeado = Math.round(totalSegundos * 100) / 100;
+            return redondeado.toFixed(2).replace('.', ',');
         }
 
-        function parsearDistanciaTexto(texto) {
+        function parsearTiempoASegundos(texto) {
+            // Acepta "01:14.23", "01:14,23", "74.23", "74,23", etc.
+            const limpio = texto.trim().replace(/\s+/g, '');
+            if (!limpio) return null;
+
+            if (limpio.includes(':')) {
+                const partes = limpio.split(':');
+                if (partes.length !== 2) return null;
+                const minutos = parseInt(partes[0], 10);
+                const segundos = parseFloat(partes[1].replace(',', '.'));
+                if (isNaN(minutos) || isNaN(segundos) || minutos < 0 || segundos < 0) return null;
+                const totalSeg = (minutos * 60) + segundos;
+                const valorNumerico = Math.round(totalSeg * 100) / 100;
+                return {
+                    valorNumerico,
+                    marcaTexto: formatearSegundosComa(valorNumerico)
+                };
+            } else {
+                const segundos = parseFloat(limpio.replace(',', '.'));
+                if (isNaN(segundos) || segundos < 0) return null;
+                const valorNumerico = Math.round(segundos * 100) / 100;
+                return {
+                    valorNumerico,
+                    marcaTexto: formatearSegundosComa(valorNumerico)
+                };
+            }
+        }
+
+        function parsearDistanciaComa(texto) {
             const limpio = texto.trim().replace(',', '.');
             const valor = parseFloat(limpio);
             if (!limpio || isNaN(valor) || valor < 0) return null;
-            return { valor, textoFormateado: limpio.replace('.', ',') };
+            return {
+                valorNumerico: valor,
+                marcaTexto: limpio.replace('.', ',')
+            };
+        }
+
+        function normalizarDorsal(dorsal) {
+            const num = parseInt(String(dorsal).trim(), 10);
+            if (isNaN(num) || num <= 0) return null;
+            return String(num);
         }
 
         /* LÓGICA DE MEJOR MARCA POR DORSAL */
         function guardarRegistro(dorsal, marcaTexto, valorNumerico) {
-            const dorsalLimpio = String(parseInt(dorsal, 10));
+            const dorsalLimpio = normalizarDorsal(dorsal);
+            if (!dorsalLimpio) return;
 
             if (!registros[dorsalLimpio]) {
                 registros[dorsalLimpio] = { marcaTexto, valorNumerico };
@@ -684,38 +731,59 @@
                     }
                 }
             }
+            guardarRespaldoLocal();
             actualizarTablaYContador();
         }
 
-        function editarMarcaDesdeTabla(dorsal, nuevoTexto) {
-            if (esCarrera) {
-                const parsed = parsearTiempoTexto(nuevoTexto);
-                if (!parsed) {
-                    alert('Formato de tiempo no válido. Usa MM:SS.cc (ej. 00:12.45).');
-                    actualizarTablaYContador();
-                    return;
-                }
-                registros[dorsal] = {
-                    marcaTexto: parsed.textoFormateado,
-                    valorNumerico: parsed.ms
-                };
-            } else {
-                const parsed = parsearDistanciaTexto(nuevoTexto);
-                if (!parsed) {
-                    alert('Marca numérica no válida. Usa metros (ej. 4,35).');
-                    actualizarTablaYContador();
-                    return;
-                }
-                registros[dorsal] = {
-                    marcaTexto: parsed.textoFormateado,
-                    valorNumerico: parsed.valor
-                };
+        function editarFilaDesdeTabla(dorsalAnterior, nuevoDorsalRaw, nuevaMarcaRaw) {
+            const nuevoDorsal = normalizarDorsal(nuevoDorsalRaw);
+            if (!nuevoDorsal) {
+                alert('El dorsal debe ser un número mayor que 0.');
+                actualizarTablaYContador();
+                return;
             }
+
+            const parsed = esCarrera
+                ? parsearTiempoASegundos(nuevaMarcaRaw)
+                : parsearDistanciaComa(nuevaMarcaRaw);
+
+            if (!parsed) {
+                alert(esCarrera
+                    ? 'Marca de tiempo no válida. Usa segundos con coma (ej. 74,23) o MM:SS.cc.'
+                    : 'Marca no válida. Usa números con coma o punto (ej. 4,35).');
+                actualizarTablaYContador();
+                return;
+            }
+
+            const registroEditado = {
+                marcaTexto: parsed.marcaTexto,
+                valorNumerico: parsed.valorNumerico
+            };
+
+            if (nuevoDorsal === dorsalAnterior) {
+                registros[dorsalAnterior] = registroEditado;
+            } else {
+                const yaExisteEnDestino = registros[nuevoDorsal];
+                delete registros[dorsalAnterior];
+                if (!yaExisteEnDestino) {
+                    registros[nuevoDorsal] = registroEditado;
+                } else {
+                    const mejora = esCarrera
+                        ? registroEditado.valorNumerico < yaExisteEnDestino.valorNumerico
+                        : registroEditado.valorNumerico > yaExisteEnDestino.valorNumerico;
+                    if (mejora) {
+                        registros[nuevoDorsal] = registroEditado;
+                    }
+                }
+            }
+
+            guardarRespaldoLocal();
             actualizarTablaYContador();
         }
 
         function borrarRegistro(dorsal) {
             delete registros[dorsal];
+            guardarRespaldoLocal();
             actualizarTablaYContador();
         }
 
@@ -730,18 +798,28 @@
             if (total === 0) {
                 htmlTabla = '<div class="tabla-vacia">Aún no hay dorsales registrados en esta prueba.</div>';
             } else {
-                htmlTabla += '<table class="tabla-marcas"><thead><tr><th>Dorsal</th><th>Mejor marca</th><th>Quitar</th></tr></thead><tbody>';
+                const etiquetaMarca = esCarrera ? 'Marca (seg.)' : 'Marca';
+                htmlTabla += `<table class="tabla-marcas"><thead><tr><th>Dorsal</th><th>${etiquetaMarca}</th><th>Quitar</th></tr></thead><tbody>`;
                 dorsalesOrdenados.forEach(dorsal => {
                     const marcaEscapada = registros[dorsal].marcaTexto.replace(/"/g, '&quot;');
                     htmlTabla += `
-                        <tr>
-                            <td class="dorsal-celda">#${dorsal}</td>
+                        <tr data-dorsal-original="${dorsal}">
+                            <td>
+                                <input
+                                    type="number"
+                                    inputmode="numeric"
+                                    class="input-editar-celda input-editar-dorsal"
+                                    value="${dorsal}"
+                                    onchange="alCambiarFilaTabla(this, '${dorsal}')"
+                                >
+                            </td>
                             <td>
                                 <input
                                     type="text"
-                                    class="input-editar-marca"
+                                    inputmode="decimal"
+                                    class="input-editar-celda input-editar-marca"
                                     value="${marcaEscapada}"
-                                    onchange="editarMarcaDesdeTabla('${dorsal}', this.value)"
+                                    onchange="alCambiarFilaTabla(this, '${dorsal}')"
                                 >
                             </td>
                             <td>
@@ -757,12 +835,21 @@
             document.getElementById('tabla-saltos-contenedor').innerHTML = htmlTabla;
         }
 
+        function alCambiarFilaTabla(inputElement, dorsalOriginal) {
+            const fila = inputElement.closest('tr');
+            if (!fila) return;
+            const inputDorsal = fila.querySelector('.input-editar-dorsal');
+            const inputMarca = fila.querySelector('.input-editar-marca');
+            editarFilaDesdeTabla(dorsalOriginal, inputDorsal.value, inputMarca.value);
+        }
+
         /* LÓGICA CRONÓMETRO */
         function resetCrono() {
             cronoEstado = 0;
             clearInterval(cronoIntervalo);
-            tiempoFinalMs = 0;
-            tiempoFinalTexto = '00:00.00';
+            tiempoCronoDisplay = '00:00.00';
+            tiempoSegundosTexto = '0,00';
+            tiempoSegundosNum = 0;
             document.getElementById('crono-display').textContent = '00:00.00';
             document.getElementById('crono-hint').textContent = 'Toca cualquier parte de la pantalla para iniciar';
             document.getElementById('crono-acciones').style.display = 'none';
@@ -778,15 +865,13 @@
                 document.getElementById('crono-acciones').style.display = 'none';
 
                 cronoIntervalo = setInterval(() => {
-                    tiempoFinalMs = Date.now() - cronoInicio;
-                    actualizarDisplayCrono(tiempoFinalMs);
+                    actualizarDisplayCrono(Date.now() - cronoInicio);
                 }, 10);
 
             } else if (cronoEstado === 1) {
                 cronoEstado = 2;
                 clearInterval(cronoIntervalo);
-                tiempoFinalMs = Date.now() - cronoInicio;
-                actualizarDisplayCrono(tiempoFinalMs);
+                actualizarDisplayCrono(Date.now() - cronoInicio);
                 document.getElementById('crono-hint').textContent = 'Cronómetro detenido';
                 document.getElementById('crono-acciones').style.display = 'flex';
             }
@@ -802,18 +887,21 @@
             const segundos = Math.floor((ms % 60000) / 1000);
             const centesimas = Math.floor((ms % 1000) / 10);
 
-            tiempoFinalTexto =
+            tiempoCronoDisplay =
                 String(minutos).padStart(2, '0') + ':' +
                 String(segundos).padStart(2, '0') + '.' +
                 String(centesimas).padStart(2, '0');
 
-            document.getElementById('crono-display').textContent = tiempoFinalTexto;
+            tiempoSegundosNum = Math.round((ms / 1000) * 100) / 100;
+            tiempoSegundosTexto = formatearSegundosComa(tiempoSegundosNum);
+
+            document.getElementById('crono-display').textContent = tiempoCronoDisplay;
         }
 
         function guardarTiempoCrono(e) {
             e.stopPropagation();
             document.getElementById('carrera-titulo').textContent = `REGISTRO - ${pruebaActual}`;
-            document.getElementById('cuadro-tiempo').textContent = tiempoFinalTexto;
+            document.getElementById('cuadro-tiempo').textContent = `${tiempoSegundosTexto} seg (${tiempoCronoDisplay})`;
             document.getElementById('dorsal-carrera').value = '';
             document.getElementById('alerta-carrera').textContent = '';
             actualizarTablaYContador();
@@ -822,37 +910,51 @@
         }
 
         /* FLUJO CARRERAS */
-        function validarCarrera() {
+        function guardarRegistroCarrera() {
             const dorsal = document.getElementById('dorsal-carrera').value.trim();
-            if (!dorsal || isNaN(dorsal) || parseInt(dorsal, 10) <= 0) {
+            const dorsalValido = normalizarDorsal(dorsal);
+            if (!dorsalValido) {
                 document.getElementById('alerta-carrera').textContent = '⚠️ Debes introducir un número de dorsal válido';
                 return false;
             }
             document.getElementById('alerta-carrera').textContent = '';
-            guardarRegistro(dorsal, tiempoFinalTexto, tiempoFinalMs);
+            guardarRegistro(dorsalValido, tiempoSegundosTexto, tiempoSegundosNum);
+            document.getElementById('dorsal-carrera').value = '';
             return true;
         }
 
         function siguienteCarrera() {
-            if (validarCarrera()) {
-                resetCrono();
-                cambiarPantalla('p-crono');
+            const dorsalActual = document.getElementById('dorsal-carrera').value.trim();
+            if (dorsalActual) {
+                if (!guardarRegistroCarrera()) return;
+            } else if (Object.keys(registros).length === 0) {
+                document.getElementById('alerta-carrera').textContent = '⚠️ Guarda al menos un registro antes de continuar';
+                return;
             }
+            resetCrono();
+            cambiarPantalla('p-crono');
         }
 
         function finalizarCarrera() {
-            if (validarCarrera()) {
-                exportarYTerminar();
+            const dorsalActual = document.getElementById('dorsal-carrera').value.trim();
+            if (dorsalActual) {
+                if (!guardarRegistroCarrera()) return;
             }
+            if (Object.keys(registros).length === 0) {
+                document.getElementById('alerta-carrera').textContent = '⚠️ No hay datos registrados para finalizar';
+                return;
+            }
+            exportarYTerminar();
         }
 
         /* FLUJO SALTOS / LANZAMIENTOS */
-        function validarSaltos() {
+        function guardarRegistroSaltos() {
             const dorsal = document.getElementById('dorsal-saltos').value.trim();
             const marcaRaw = document.getElementById('marca-saltos').value.trim();
-            const parsed = parsearDistanciaTexto(marcaRaw);
+            const dorsalValido = normalizarDorsal(dorsal);
+            const parsed = parsearDistanciaComa(marcaRaw);
 
-            if (!dorsal || isNaN(dorsal) || parseInt(dorsal, 10) <= 0) {
+            if (!dorsalValido) {
                 document.getElementById('alerta-saltos').textContent = '⚠️ Debes introducir un número de dorsal válido';
                 return false;
             }
@@ -862,28 +964,42 @@
             }
 
             document.getElementById('alerta-saltos').textContent = '';
-            guardarRegistro(dorsal, parsed.textoFormateado, parsed.valor);
+            guardarRegistro(dorsalValido, parsed.marcaTexto, parsed.valorNumerico);
+            document.getElementById('dorsal-saltos').value = '';
+            document.getElementById('marca-saltos').value = '';
+            document.getElementById('dorsal-saltos').focus();
             return true;
         }
 
         function siguienteSaltos() {
-            if (validarSaltos()) {
-                document.getElementById('dorsal-saltos').value = '';
-                document.getElementById('marca-saltos').value = '';
-                document.getElementById('dorsal-saltos').focus();
+            const dorsalActual = document.getElementById('dorsal-saltos').value.trim();
+            const marcaActual = document.getElementById('marca-saltos').value.trim();
+            if (dorsalActual || marcaActual) {
+                if (!guardarRegistroSaltos()) return;
+            } else if (Object.keys(registros).length === 0) {
+                document.getElementById('alerta-saltos').textContent = '⚠️ Guarda al menos un registro antes de continuar';
+                return;
             }
+            document.getElementById('dorsal-saltos').value = '';
+            document.getElementById('marca-saltos').value = '';
+            document.getElementById('dorsal-saltos').focus();
         }
 
         function finalizarSaltos() {
-            if (validarSaltos()) {
-                exportarYTerminar();
+            const dorsalActual = document.getElementById('dorsal-saltos').value.trim();
+            const marcaActual = document.getElementById('marca-saltos').value.trim();
+            if (dorsalActual || marcaActual) {
+                if (!guardarRegistroSaltos()) return;
             }
+            if (Object.keys(registros).length === 0) {
+                document.getElementById('alerta-saltos').textContent = '⚠️ No hay datos registrados para finalizar';
+                return;
+            }
+            exportarYTerminar();
         }
 
-        /* EXPORTACIÓN A GOOGLE DRIVE + COPIA LOCAL */
+        /* EXPORTACIÓN A GOOGLE DRIVE + COPIA LOCAL SEGURA */
         async function exportarYTerminar() {
-            const URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbzmUzi80L5FbcxYsA4hB3z3od6rFSS1g1fzvojN1xCG87rNUXbxQlu6XKlnTDe1THy3/exec';
-
             let lineas = [];
             lineas.push(`Juez:;${nombreJuez}`);
             lineas.push(`Prueba:;${pruebaActual}`);
@@ -893,17 +1009,18 @@
 
             const dorsalesOrdenados = Object.keys(registros).sort((a, b) => Number(a) - Number(b));
             dorsalesOrdenados.forEach(dorsal => {
-                lineas.push(`${dorsal};${registros[dorsal].marcaTexto}`);
+                const marcaConComa = String(registros[dorsal].marcaTexto).replace('.', ',');
+                lineas.push(`${dorsal};${marcaConComa}`);
             });
 
-            const contenidoCSV = '\uFEFF' + lineas.join('\n');
+            const contenidoCSV = '\uFEFF' + lineas.join('\r\n');
             const fechaArchivo = new Date().toISOString().slice(0, 10);
             const nombrePruebaLimpio = pruebaActual.replace(/\s+/g, '_');
             const juezLimpio = nombreJuez.replace(/\s+/g, '_');
             const nombreArchivo = `${nombrePruebaLimpio}_${juezLimpio}_${fechaArchivo}.csv`;
 
             const btnFin = document.querySelector('.activo .btn-finalizar');
-            const textoOriginal = btnFin ? btnFin.textContent : 'Guardar y finalizar prueba';
+            const textoOriginal = btnFin ? btnFin.textContent : 'Finalizar prueba';
 
             if (btnFin) {
                 btnFin.textContent = 'Enviando a Drive...';
@@ -928,15 +1045,16 @@
                 enviadoDrive = false;
             }
 
+            // Descarga local de respaldo sin revocar la URL de inmediato (evita que iOS/Numbers pierda el archivo)
             const blob = new Blob([contenidoCSV], { type: 'text/csv;charset=utf-8;' });
             const urlLocal = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = urlLocal;
             link.download = nombreArchivo;
+            link.rel = 'noopener';
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-            setTimeout(() => URL.revokeObjectURL(urlLocal), 1000);
 
             if (btnFin) {
                 btnFin.textContent = textoOriginal;
@@ -944,9 +1062,9 @@
             }
 
             if (enviadoDrive) {
-                alert(`¡Listo! Los datos de "${pruebaActual}" se han enviado a Google Drive y se ha guardado una copia en el dispositivo (${dorsalesOrdenados.length} participantes).`);
+                alert(`¡Listo! Los datos de "${pruebaActual}" se han enviado a Google Drive y se ha lanzado la descarga local (${dorsalesOrdenados.length} participantes). En iPhone, si Numbers da aviso al abrir un CSV recién descargado, guárdalo primero en la app Archivos o revísalo en Drive.`);
             } else {
-                alert('No hubo conexión para subirlo a Google Drive, pero se ha guardado el archivo CSV en el dispositivo para enviarlo manualmente.');
+                alert('No hubo conexión para subirlo a Google Drive, pero se ha lanzado la descarga del CSV y los datos quedan respaldados en el navegador.');
             }
 
             document.documentElement.style.setProperty('--color-prueba', '#2b6cb0');
