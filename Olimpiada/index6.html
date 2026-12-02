@@ -28,11 +28,11 @@
             flex: 1;
             flex-direction: column;
         }
-        .activo { 
-            display: flex; 
+        .activo {
+            display: flex;
         }
 
-        /* 1. INICIO (Solo aplica grid cuando tiene la clase .activo) */
+        /* 1. INICIO */
         #p-inicio.activo {
             display: grid;
             grid-template-columns: 1fr;
@@ -227,23 +227,19 @@
     </div>
 
     <script>
-        // Año actual automático
         document.getElementById('titulo').textContent += new Date().getFullYear();
 
         let pruebaActual = '';
         let esCarrera = false;
         let nombreJuez = '';
-        // Almacenamos un objeto por dorsal: { "12": { marcaTexto: "00:14.25", valorNumerico: 14250 } }
-        let registros = {}; 
+        let registros = {};
 
-        // Variables Crono
-        let cronoEstado = 0; // 0: detenido a cero, 1: corriendo, 2: parado con tiempo
+        let cronoEstado = 0;
         let cronoInicio = 0;
         let cronoIntervalo = null;
         let tiempoFinalTexto = '00:00.00';
         let tiempoFinalMs = 0;
 
-        // Textos explicativos (puedes rellenar aquí los definitivos cuando los tengas)
         const textosExplicativos = {
             'VELOCIDAD': 'Instrucciones para Velocidad: Toca la pantalla en el instante de la salida y vuelve a tocar cuando el corredor cruce la línea de meta.',
             'MEDIO FONDO': 'Instrucciones para Medio Fondo: Toca la pantalla en la salida y detenlo al cruzar la meta en la última vuelta.',
@@ -296,24 +292,18 @@
             document.getElementById('contador-saltos').textContent = `Participantes registrados: ${total}`;
         }
 
-        /* LÓGICA DE MEJOR MARCA POR DORSAL */
         function guardarRegistro(dorsal, marcaTexto, valorNumerico) {
-            // Normalizamos el dorsal (ej. "05" -> "5")
             const dorsalLimpio = String(parseInt(dorsal, 10));
 
             if (!registros[dorsalLimpio]) {
-                // Primer intento de este dorsal
                 registros[dorsalLimpio] = { marcaTexto, valorNumerico };
             } else {
-                // Ya tiene marca previa: comprobar si mejora
                 const marcaAnterior = registros[dorsalLimpio].valorNumerico;
                 if (esCarrera) {
-                    // En carreras mejora si el tiempo (ms) es MENOR
                     if (valorNumerico < marcaAnterior) {
                         registros[dorsalLimpio] = { marcaTexto, valorNumerico };
                     }
                 } else {
-                    // En saltos/lanzamientos mejora si la distancia es MAYOR
                     if (valorNumerico > marcaAnterior) {
                         registros[dorsalLimpio] = { marcaTexto, valorNumerico };
                     }
@@ -322,7 +312,6 @@
             actualizarContadores();
         }
 
-        /* LÓGICA CRONÓMETRO */
         function resetCrono() {
             cronoEstado = 0;
             clearInterval(cronoIntervalo);
@@ -334,23 +323,20 @@
         }
 
         function toggleCrono(e) {
-            // Evitar que al pulsar los botones se dispare el toque de pantalla
             if (e.target.tagName === 'BUTTON') return;
 
             if (cronoEstado === 0) {
-                // Iniciar
                 cronoEstado = 1;
                 cronoInicio = Date.now();
                 document.getElementById('crono-hint').textContent = 'Toca la pantalla para detener';
                 document.getElementById('crono-acciones').style.display = 'none';
-                
+
                 cronoIntervalo = setInterval(() => {
                     tiempoFinalMs = Date.now() - cronoInicio;
                     actualizarDisplayCrono(tiempoFinalMs);
                 }, 10);
 
             } else if (cronoEstado === 1) {
-                // Detener
                 cronoEstado = 2;
                 clearInterval(cronoIntervalo);
                 tiempoFinalMs = Date.now() - cronoInicio;
@@ -370,11 +356,11 @@
             const segundos = Math.floor((ms % 60000) / 1000);
             const centesimas = Math.floor((ms % 1000) / 10);
 
-            tiempoFinalTexto = 
+            tiempoFinalTexto =
                 String(minutos).padStart(2, '0') + ':' +
                 String(segundos).padStart(2, '0') + '.' +
                 String(centesimas).padStart(2, '0');
-            
+
             document.getElementById('crono-display').textContent = tiempoFinalTexto;
         }
 
@@ -388,7 +374,6 @@
             setTimeout(() => document.getElementById('dorsal-carrera').focus(), 100);
         }
 
-        /* FLUJO CARRERAS */
         function validarCarrera() {
             const dorsal = document.getElementById('dorsal-carrera').value.trim();
             if (!dorsal || isNaN(dorsal) || parseInt(dorsal, 10) <= 0) {
@@ -413,7 +398,6 @@
             }
         }
 
-        /* FLUJO SALTOS / LANZAMIENTOS */
         function validarSaltos() {
             const dorsal = document.getElementById('dorsal-saltos').value.trim();
             const marcaRaw = document.getElementById('marca-saltos').value.trim().replace(',', '.');
@@ -429,7 +413,6 @@
             }
 
             document.getElementById('alerta-saltos').textContent = '';
-            // Guardamos la marca con coma decimal para que Excel en español la reconozca como número directamente
             const marcaFormateada = marcaRaw.replace('.', ',');
             guardarRegistro(dorsal, marcaFormateada, valorNumerico);
             return true;
@@ -449,41 +432,66 @@
             }
         }
 
-        /* EXPORTACIÓN CSV COMPATIBLE CON EXCEL */
-        function exportarYTerminar() {
-            // Cabecera con metadatos de Juez y Prueba + columnas Dorsal y Marca
+        async function exportarYTerminar() {
+            const URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycby12CGpYxm0CKpbr-uKMspZWNJyw_IKdxma_VCQSCLvQkFBsV3axRoOuIR_lu2eOZYM/exec';
+
             let lineas = [];
             lineas.push(`Juez:;${nombreJuez}`);
             lineas.push(`Prueba:;${pruebaActual}`);
             lineas.push(`Fecha:;${new Date().toLocaleDateString('es-ES')}`);
-            lineas.push(''); // Línea en blanco separadora
+            lineas.push('');
             lineas.push('Dorsal;Marca');
 
-            // Ordenar por dorsal de menor a mayor
             const dorsalesOrdenados = Object.keys(registros).sort((a, b) => Number(a) - Number(b));
-            
             dorsalesOrdenados.forEach(dorsal => {
                 lineas.push(`${dorsal};${registros[dorsal].marcaTexto}`);
             });
 
-            // \uFEFF añade el BOM UTF-8 para que Excel abra tildes y eñes correctamente
             const contenidoCSV = '\uFEFF' + lineas.join('\n');
-            const blob = new Blob([contenidoCSV], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-
-            const link = document.createElement('a');
             const fechaArchivo = new Date().toISOString().slice(0, 10);
             const nombrePruebaLimpio = pruebaActual.replace(/\s+/g, '_');
-            
-            link.href = url;
-            link.download = `${nombrePruebaLimpio}_${fechaArchivo}.csv`;
+            const juezLimpio = nombreJuez.replace(/\s+/g, '_');
+            const nombreArchivo = `${nombrePruebaLimpio}_${juezLimpio}_${fechaArchivo}.csv`;
+
+            const blob = new Blob([contenidoCSV], { type: 'text/csv;charset=utf-8;' });
+            const urlLocal = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = urlLocal;
+            link.download = nombreArchivo;
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-            URL.revokeObjectURL(url);
+            URL.revokeObjectURL(urlLocal);
 
-            alert(`Prueba "${pruebaActual}" finalizada. Se ha descargado el archivo con ${dorsalesOrdenados.length} participantes.`);
-            cambiarPantalla('p-inicio');
+            const btnFin = document.querySelector('.activo .btn-finalizar');
+            const textoOriginal = btnFin.textContent;
+
+            try {
+                btnFin.textContent = 'Enviando a Drive...';
+                btnFin.disabled = true;
+
+                await fetch(URL_APPS_SCRIPT, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        nombreArchivo: nombreArchivo,
+                        contenido: contenidoCSV
+                    })
+                });
+
+                btnFin.textContent = textoOriginal;
+                btnFin.disabled = false;
+
+                alert(`¡Listo! Los datos de "${pruebaActual}" se han enviado a Google Drive y se ha guardado una copia en el móvil (${dorsalesOrdenados.length} participantes).`);
+                cambiarPantalla('p-inicio');
+
+            } catch (error) {
+                btnFin.textContent = textoOriginal;
+                btnFin.disabled = false;
+                alert('No hubo conexión para subirlo a Google Drive, pero se ha descargado el archivo CSV en el móvil para enviarlo manualmente.');
+                cambiarPantalla('p-inicio');
+            }
         }
     </script>
 </body>
