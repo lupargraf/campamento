@@ -11,11 +11,11 @@
 
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 75%);
       color: #f8fafc;
-      min-height: 100vh;
+      min-height: 100dvh;
       margin: 0;
-      padding: 40px 20px;
+      padding: clamp(16px, 3vh, 36px) clamp(12px, 3vw, 32px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -24,35 +24,41 @@
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-size: clamp(1.5rem, 3.8vw, 2.85rem);
       font-weight: 900;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       line-height: 1.15;
-      margin: 0 0 48px 0;
+      margin: 0 0 clamp(18px, 3.5vh, 36px) 0;
       color: #f8fafc;
       text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
     }
 
-    .hex-grid {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      max-width: 960px;
+    /* En un hexágono regular (vertices arriba/abajo, lados inclinados a 60°):
+       si el ancho es W, la altura es W * (sqrt(3)/2) ≈ W * 0.866.
+       El encaje horizontal del centro de un hexágono adyacente es 0.75 * W,
+       y el desplazamiento vertical para encajar en diagonal es 0.5 * H ≈ 0.433 * W. */
+    .hex-stage {
+      --hex-w: clamp(150px, min(33vw, 44vh), 430px);
+      --hex-h: calc(var(--hex-w) * 0.8660254);
+      --gap: clamp(5px, 0.7vw, 12px);
+      position: relative;
+      width: calc(var(--hex-w) * 1.75 + var(--gap) * 2.5);
+      height: calc(var(--hex-h) * 1.5 + var(--gap) * 1.5);
+      max-width: 100%;
+      flex-shrink: 0;
     }
 
     .hex-link {
-      position: relative;
-      width: 220px;
-      height: 192px;
+      position: absolute;
+      width: var(--hex-w);
+      height: var(--hex-h);
       display: flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
       color: #0f172a;
       font-weight: 900;
-      font-size: 1.25rem;
+      font-size: clamp(0.85rem, calc(var(--hex-w) * 0.068), 1.85rem);
       letter-spacing: 0.05em;
       clip-path: polygon(
         25% 0%,
@@ -62,58 +68,46 @@
         25% 100%,
         0% 50%
       );
-      transition: transform 0.25s ease, filter 0.25s ease;
-      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.4));
+      transition: transform 0.22s ease, filter 0.22s ease;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.4));
     }
 
     .hex-link:hover {
-      transform: translateY(-8px) scale(1.04);
-      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55)) brightness(1.07);
+      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.55)) brightness(1.07);
+      z-index: 2;
     }
 
+    /* Azul: arriba a la izquierda */
     .hex-llamadas {
-      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      top: 0;
+      left: 0;
+      background: linear-gradient(135deg, #2589d8 0%, #1665b8 100%);
     }
 
+    .hex-llamadas:hover {
+      transform: scale(1.03);
+    }
+
+    /* Verde: abajo en el centro */
     .hex-olimpiada {
-      background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
+      top: calc(var(--hex-h) * 0.5 + var(--gap) * 0.866);
+      left: calc(var(--hex-w) * 0.375 + var(--gap) * 0.75);
+      background: linear-gradient(135deg, #43b047 0%, #27882b 100%);
     }
 
+    .hex-olimpiada:hover {
+      transform: scale(1.03);
+    }
+
+    /* Fucsia / Rosa: arriba a la derecha */
     .hex-horterisima {
-      background: linear-gradient(135deg, #f472b6 0%, #db2777 100%);
+      top: 0;
+      left: calc(var(--hex-w) * 0.75 + var(--gap) * 1.5);
+      background: linear-gradient(135deg, #f31288 0%, #c9006b 100%);
     }
 
-    /* Encaje escalonado en pantallas amplias manteniendo separación */
-    @media (min-width: 760px) {
-      .hex-grid {
-        gap: 14px 20px;
-      }
-
-      .hex-llamadas,
-      .hex-horterisima {
-        transform: translateY(-48px);
-      }
-
-      .hex-llamadas:hover,
-      .hex-horterisima:hover {
-        transform: translateY(-56px) scale(1.04);
-      }
-
-      .hex-olimpiada {
-        transform: translateY(48px);
-      }
-
-      .hex-olimpiada:hover {
-        transform: translateY(40px) scale(1.04);
-      }
-    }
-
-    @media (max-width: 520px) {
-      .hex-link {
-        width: 185px;
-        height: 160px;
-        font-size: 1.1rem;
-      }
+    .hex-horterisima:hover {
+      transform: scale(1.03);
     }
   </style>
   <link rel="icon" type="image/svg+xml" href="favicon-acme.svg?v=999">
@@ -121,9 +115,13 @@
 </head>
 <body>
 
-  <h1 id="camp-title">CAMPAMENTO EL CHAPARRAL</h1>
+  <h1 id="camp-title">
+    CAMPAMENTO<br>
+    EL CHAPARRAL<br>
+    <span id="camp-year"></span>
+  </h1>
 
-  <nav class="hex-grid" aria-label="Secciones del campamento">
+  <nav class="hex-stage" aria-label="Secciones del campamento">
     <a class="hex-link hex-llamadas" href="https://lupargraf.github.io/campamento/llamadas.html">
       LLAMADAS
     </a>
@@ -137,9 +135,8 @@
 
   <script>
     const currentYear = new Date().getFullYear();
-    const fullTitle = `CAMPAMENTO EL CHAPARRAL ${currentYear}`;
-    document.title = fullTitle;
-    document.getElementById('camp-title').textContent = fullTitle;
+    document.title = `CAMPAMENTO EL CHAPARRAL ${currentYear}`;
+    document.getElementById('camp-year').textContent = currentYear;
   </script>
 </body>
 </html>
