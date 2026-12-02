@@ -283,16 +283,19 @@
 
         .cabecera-registro {
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
             margin-bottom: 12px;
             flex-shrink: 0;
         }
 
         .logo-registro {
-            width: 42px;
-            height: 42px;
+            width: 50%;
+            max-width: 240px;
+            max-height: 110px;
+            height: auto;
             object-fit: contain;
             display: block;
             flex-shrink: 0;
