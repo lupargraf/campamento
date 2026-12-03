@@ -285,7 +285,7 @@
             cursor: pointer;
         }
 
-        /* 4 y 5. REGISTRO CARRERA Y SALTOS ("REGISTRO" ARRIBA Y LOGO DEBAJO) */
+        /* 4 y 5. REGISTRO CARRERA Y SALTOS */
         #p-reg-carrera,
         #p-reg-saltos {
             background: #ffffff;
@@ -348,29 +348,11 @@
             min-height: 18px;
         }
 
-        .btn-guardar-ancho {
-            width: 100%;
-            background: var(--color-prueba);
-            color: #ffffff;
-            border: none;
-            border-radius: 8px;
-            padding: 14px;
-            font-size: 1.1rem;
-            font-weight: 800;
-            cursor: pointer;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
-            flex-shrink: 0;
-        }
-
-        .btn-guardar-ancho:active {
-            filter: brightness(0.92);
-        }
-
         .fila-botones {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
-            margin-top: 10px;
+            margin-top: 8px;
             flex-shrink: 0;
         }
 
@@ -396,6 +378,24 @@
             font-size: 1rem;
             cursor: pointer;
             line-height: 1.2;
+        }
+
+        .btn-cambiar-prueba {
+            width: 100%;
+            margin-top: 8px;
+            padding: 11px 12px;
+            background: #edf2f7;
+            color: #1a202c;
+            border: 1.5px solid #cbd5e0;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .btn-cambiar-prueba:active {
+            background: #e2e8f0;
         }
 
         .contador-registros {
@@ -560,11 +560,11 @@
             <input type="number" id="dorsal-carrera" inputmode="numeric" placeholder="Nº de dorsal">
         </div>
         <div class="alerta" id="alerta-carrera"></div>
-        <button type="button" class="btn-guardar-ancho" onclick="guardarRegistroCarrera()">Guardar</button>
         <div class="fila-botones">
             <button type="button" class="btn-siguiente" style="background-color: #2b6cb0;" onclick="siguienteCarrera()">Siguiente</button>
             <button type="button" class="btn-finalizar" onclick="finalizarCarrera()">Finalizar prueba</button>
         </div>
+        <button type="button" class="btn-cambiar-prueba" onclick="cambiarDePrueba('carrera')">Cambiar de prueba</button>
         <div class="contador-registros" id="contador-carrera">Participantes registrados: 0</div>
         <div class="tabla-contenedor" id="tabla-carrera-contenedor"></div>
     </div>
@@ -588,13 +588,14 @@
             <button type="button" class="btn-siguiente" onclick="guardarRegistroSaltos()">Guardar</button>
             <button type="button" class="btn-finalizar" onclick="finalizarSaltos()">Finalizar prueba</button>
         </div>
+        <button type="button" class="btn-cambiar-prueba" onclick="cambiarDePrueba('saltos')">Cambiar de prueba</button>
         <div class="contador-registros" id="contador-saltos">Participantes registrados: 0</div>
         <div class="tabla-contenedor" id="tabla-saltos-contenedor"></div>
     </div>
 
     <script>
         const URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbzmUzi80L5FbcxYsA4hB3z3od6rFSS1g1fzvojN1xCG87rNUXbxQlu6XKlnTDe1THy3/exec';
-        const CLAVE_RESPALDO = 'olimpiada_chaparral_respaldo_v1';
+        const CLAVE_RESPALDO = 'olimpiada_chaparral_respaldo_v2';
 
         document.getElementById('titulo').textContent += new Date().getFullYear();
 
@@ -603,6 +604,8 @@
         let esCarrera = false;
         let colorActual = '#2b6cb0';
         let nombreJuez = '';
+        // Almacena registros separados por prueba: { "VELOCIDAD": { "12": { marcaTexto: "11,08", valorNumerico: 11.08 } } }
+        let datosPorPrueba = {};
         let registros = {};
 
         let cronoEstado = 0;
@@ -625,12 +628,14 @@
 
         function guardarRespaldoLocal() {
             try {
+                if (pruebaActual) {
+                    datosPorPrueba[pruebaActual] = registros;
+                }
                 const payload = {
                     fechaGuardado: new Date().toISOString(),
                     juez: nombreJuez,
-                    prueba: pruebaActual,
-                    esCarrera: esCarrera,
-                    registros: registros
+                    pruebaActual: pruebaActual,
+                    datosPorPrueba: datosPorPrueba
                 };
                 localStorage.setItem(CLAVE_RESPALDO, JSON.stringify(payload));
             } catch (e) {}
@@ -642,11 +647,20 @@
         }
 
         function seleccionarPrueba(prueba, carrera, colorHex, archivoSvg) {
+            // Conserva los datos ya guardados en la prueba anterior si los hubiera
+            if (pruebaActual && registros) {
+                datosPorPrueba[pruebaActual] = registros;
+            }
+
             pruebaActual = prueba;
             svgActual = archivoSvg;
             esCarrera = carrera;
             colorActual = colorHex;
-            registros = {};
+
+            if (!datosPorPrueba[prueba]) {
+                datosPorPrueba[prueba] = {};
+            }
+            registros = datosPorPrueba[prueba];
 
             document.documentElement.style.setProperty('--color-prueba', colorHex);
 
@@ -659,7 +673,12 @@
             document.getElementById('logo-reg-saltos').src = archivoSvg;
             document.getElementById('logo-reg-saltos').alt = `Logo ${prueba}`;
 
+            if (nombreJuez) {
+                document.getElementById('nombre-juez').value = nombreJuez;
+            }
+
             document.getElementById('texto-explicativo').textContent = textosExplicativos[prueba] || '';
+            actualizarTablaYContador();
             cambiarPantalla('p-previa');
         }
 
@@ -682,6 +701,30 @@
                 document.getElementById('alerta-saltos').textContent = '';
                 cambiarPantalla('p-reg-saltos');
             }
+        }
+
+        function cambiarDePrueba(origen) {
+            if (origen === 'carrera') {
+                const dorsalActual = document.getElementById('dorsal-carrera').value.trim();
+                if (dorsalActual) {
+                    if (!guardarRegistroCarreraSinLimpiar()) return;
+                }
+            } else if (origen === 'saltos') {
+                const dorsalActual = document.getElementById('dorsal-saltos').value.trim();
+                const marcaActual = document.getElementById('marca-saltos').value.trim();
+                if (dorsalActual || marcaActual) {
+                    if (!guardarRegistroSaltos()) return;
+                }
+            }
+
+            clearInterval(cronoIntervalo);
+            cronoEstado = 0;
+            if (pruebaActual) {
+                datosPorPrueba[pruebaActual] = registros;
+            }
+            guardarRespaldoLocal();
+            document.documentElement.style.setProperty('--color-prueba', '#2b6cb0');
+            cambiarPantalla('p-inicio');
         }
 
         /* CONVERSIÓN DE MARCAS A FORMATO NUMÉRICO CON COMA */
@@ -752,6 +795,7 @@
                     }
                 }
             }
+            datosPorPrueba[pruebaActual] = registros;
             guardarRespaldoLocal();
             actualizarTablaYContador();
         }
@@ -798,12 +842,14 @@
                 }
             }
 
+            datosPorPrueba[pruebaActual] = registros;
             guardarRespaldoLocal();
             actualizarTablaYContador();
         }
 
         function borrarRegistro(dorsal) {
             delete registros[dorsal];
+            datosPorPrueba[pruebaActual] = registros;
             guardarRespaldoLocal();
             actualizarTablaYContador();
         }
@@ -930,7 +976,7 @@
         }
 
         /* FLUJO CARRERAS */
-        function guardarRegistroCarrera() {
+        function guardarRegistroCarreraSinLimpiar() {
             const dorsal = document.getElementById('dorsal-carrera').value.trim();
             const dorsalValido = normalizarDorsal(dorsal);
             if (!dorsalValido) {
@@ -946,7 +992,7 @@
         function siguienteCarrera() {
             const dorsalActual = document.getElementById('dorsal-carrera').value.trim();
             if (dorsalActual) {
-                if (!guardarRegistroCarrera()) return;
+                if (!guardarRegistroCarreraSinLimpiar()) return;
             } else if (Object.keys(registros).length === 0) {
                 document.getElementById('alerta-carrera').textContent = '⚠️ Guarda al menos un registro antes de continuar';
                 return;
@@ -958,7 +1004,7 @@
         function finalizarCarrera() {
             const dorsalActual = document.getElementById('dorsal-carrera').value.trim();
             if (dorsalActual) {
-                if (!guardarRegistroCarrera()) return;
+                if (!guardarRegistroCarreraSinLimpiar()) return;
             }
             if (Object.keys(registros).length === 0) {
                 document.getElementById('alerta-carrera').textContent = '⚠️ No hay datos registrados para finalizar';
@@ -1071,6 +1117,11 @@
             } else {
                 alert('No hubo conexión para subirlo a Google Drive, pero se ha lanzado la descarga del CSV y los datos quedan respaldados en el navegador.');
             }
+
+            // Limpia solo los registros de la prueba ya finalizada, conservando las demás pruebas del juez
+            delete datosPorPrueba[pruebaActual];
+            registros = {};
+            guardarRespaldoLocal();
 
             document.documentElement.style.setProperty('--color-prueba', '#2b6cb0');
             cambiarPantalla('p-inicio');
