@@ -355,7 +355,25 @@
             margin-top: 8px;
             flex-shrink: 0;
         }
+        
+        .btn-guardar-ancho {
+            width: 100%;
+            background: var(--color-prueba);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 13px 10px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
+            flex-shrink: 0;
+        }
 
+        .btn-guardar-ancho:active {
+            filter: brightness(0.92);
+        }
+        
         .btn-siguiente {
             background: var(--color-prueba);
             color: #ffffff;
@@ -560,7 +578,7 @@
             <input type="number" id="dorsal-carrera" inputmode="numeric" placeholder="Nº de dorsal">
         </div>
         <div class="alerta" id="alerta-carrera"></div>
-        <button type="button" class="btn-guardar-ancho" onclick="guardarRegistroCarrera()">Guardar</button>
+        <button type="button" class="btn-guardar-ancho" onclick="guardarRegistroCarreraSinLimpiar()">Guardar</button>
         <div class="fila-botones">
             <button type="button" class="btn-siguiente" style="background-color: #2b6cb0;" onclick="siguienteCarrera()">Siguiente</button>
             <button type="button" class="btn-finalizar" onclick="finalizarCarrera()">Finalizar prueba</button>
