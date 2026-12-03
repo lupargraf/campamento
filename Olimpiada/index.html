@@ -14,7 +14,7 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             margin: 0;
-            padding: 12px 15px;
+            padding: 10px 14px;
             background-color: #f0f2f5;
             color: #1a202c;
             height: 100dvh;
@@ -23,34 +23,24 @@
             overflow: hidden;
         }
 
-        /* CABECERA PRINCIPAL */
+        /* CABECERA PRINCIPAL EN UNA LÍNEA */
         .cabecera-principal {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            margin-bottom: 10px;
+            margin-bottom: 6px;
             flex-shrink: 0;
         }
 
-        .logo-cabecera {
-            height: 36px;
-            width: auto;
-            max-width: 52px;
-            object-fit: contain;
-            display: none;
-        }
-
-        .logo-cabecera.visible {
-            display: block;
-        }
-
         h1 {
-            font-size: 1.25rem;
+            font-size: clamp(1rem, 4.7vw, 1.35rem);
             text-align: center;
             margin: 0;
             color: #1a365d;
-            line-height: 1.15;
+            line-height: 1.1;
+            white-space: nowrap;
+            font-weight: 900;
+            letter-spacing: 0.3px;
         }
 
         .pantalla {
@@ -64,36 +54,70 @@
             display: flex;
         }
 
-        /* 1. INICIO */
+        /* 1. INICIO: LOGO GENERAL + CUADRÍCULA 2x4 DE ICONOS */
         #p-inicio.activo {
-            display: grid;
-            grid-template-columns: 1fr;
-            grid-template-rows: repeat(8, 1fr);
-            gap: 7px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
             min-height: 0;
         }
 
-        .btn-prueba {
-            color: #ffffff;
-            border: none;
-            border-radius: 10px;
-            font-size: 1.3rem;
-            font-weight: 800;
-            cursor: pointer;
-            letter-spacing: 0.6px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
+        .logo-general-inicio {
+            height: 13dvh;
+            min-height: 64px;
+            max-height: 110px;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.08s ease, filter 0.15s ease;
+            flex-shrink: 0;
         }
 
-        .btn-prueba:active {
-            transform: scale(0.985);
-            filter: brightness(0.92);
+        .logo-general-inicio img {
+            height: 100%;
+            width: auto;
+            max-width: 85%;
+            object-fit: contain;
+            display: block;
         }
 
-        /* 2. PREVIA JUEZ */
+        .grid-pruebas {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .btn-icono-prueba {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 6px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 0;
+            min-width: 0;
+            transition: transform 0.08s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-icono-prueba:active {
+            transform: scale(0.96);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+        }
+
+        .btn-icono-prueba img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            pointer-events: none;
+        }
+
+        /* 2. PREVIA JUEZ (SIN TÍTULO DEBAJO DEL LOGO) */
         #p-previa {
             background: #ffffff;
             padding: 16px 18px;
@@ -106,12 +130,12 @@
 
         .previa-svg-contenedor {
             flex: 1;
-            min-height: 95px;
+            min-height: 105px;
             max-height: 220px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 4px 0 10px 0;
+            margin: 2px 0 14px 0;
             flex-shrink: 0;
         }
 
@@ -122,14 +146,6 @@
             max-height: 100%;
             object-fit: contain;
             display: block;
-        }
-
-        #previa-titulo {
-            text-align: center;
-            margin: 0 0 12px 0;
-            color: var(--color-prueba);
-            font-size: 1.5rem;
-            font-weight: 800;
         }
 
         .input-box {
@@ -269,7 +285,7 @@
             cursor: pointer;
         }
 
-        /* 4 y 5. REGISTRO CARRERA Y SALTOS */
+        /* 4 y 5. REGISTRO CARRERA Y SALTOS ("REGISTRO" ARRIBA Y LOGO DEBAJO) */
         #p-reg-carrera,
         #p-reg-saltos {
             background: #ffffff;
@@ -291,22 +307,23 @@
             flex-shrink: 0;
         }
 
+        .titulo-registro {
+            margin: 0;
+            color: var(--color-prueba);
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            text-align: center;
+        }
+
         .logo-registro {
-            width: 50%;
-            max-width: 240px;
-            max-height: 105px;
+            width: 46%;
+            max-width: 210px;
+            max-height: 115px;
             height: auto;
             object-fit: contain;
             display: block;
             flex-shrink: 0;
-        }
-
-        .titulo-registro {
-            margin: 0;
-            color: var(--color-prueba);
-            font-size: 1.15rem;
-            font-weight: 800;
-            text-align: center;
         }
 
         .cuadro-info {
@@ -358,9 +375,9 @@
         }
 
         .btn-siguiente {
-            background: #2b6cb0;
+            background: var(--color-prueba);
             color: #ffffff;
-            padding: 12px 10px;
+            padding: 13px 10px;
             border: none;
             border-radius: 8px;
             font-weight: 800;
@@ -373,7 +390,7 @@
             background: #1a202c;
             color: #ffffff;
             border: 2px solid var(--color-prueba);
-            padding: 12px 10px;
+            padding: 13px 10px;
             border-radius: 8px;
             font-weight: 800;
             font-size: 1rem;
@@ -470,21 +487,40 @@
 <body>
 
     <header class="cabecera-principal">
-        <img src="logo-olimpiada-el-chaparral.svg" alt="Logo Olimpiada El Chaparral" id="logo-izq" class="logo-cabecera visible">
         <h1 id="titulo">OLIMPIADA EL CHAPARRAL </h1>
-        <img src="logo-olimpiada-el-chaparral.svg" alt="Logo Olimpiada El Chaparral" id="logo-der" class="logo-cabecera visible">
     </header>
 
     <!-- 1. INICIO -->
     <div id="p-inicio" class="pantalla activo">
-        <button class="btn-prueba" style="background-color: #D31216;" onclick="seleccionarPrueba('VELOCIDAD', true, '#D31216', 'velocidad.svg')">VELOCIDAD</button>
-        <button class="btn-prueba" style="background-color: #821810;" onclick="seleccionarPrueba('MEDIO FONDO', true, '#821810', 'mediofondo.svg')">MEDIO FONDO</button>
-        <button class="btn-prueba" style="background-color: #496125;" onclick="seleccionarPrueba('LONGITUD', false, '#496125', 'longitud.svg')">LONGITUD</button>
-        <button class="btn-prueba" style="background-color: #26A537;" onclick="seleccionarPrueba('PIES JUNTOS', false, '#26A537', 'piesjuntos.svg')">PIES JUNTOS</button>
-        <button class="btn-prueba" style="background-color: #0E662F;" onclick="seleccionarPrueba('TRIPLE SALTO', false, '#0E662F', 'triplesalto.svg')">TRIPLE SALTO</button>
-        <button class="btn-prueba" style="background-color: #0B7897;" onclick="seleccionarPrueba('PESO', false, '#0B7897', 'peso.svg')">PESO</button>
-        <button class="btn-prueba" style="background-color: #034D77;" onclick="seleccionarPrueba('JABALINA', false, '#034D77', 'jabalina.svg')">JABALINA</button>
-        <button class="btn-prueba" style="background-color: #1F2B50;" onclick="seleccionarPrueba('DISCO', false, '#1F2B50', 'disco.svg')">DISCO</button>
+        <div class="logo-general-inicio">
+            <img src="logo-olimpiada-el-chaparral.svg" alt="Logo Olimpiada El Chaparral">
+        </div>
+        <div class="grid-pruebas">
+            <button type="button" class="btn-icono-prueba" aria-label="Velocidad" onclick="seleccionarPrueba('VELOCIDAD', true, '#D31216', 'velocidad.svg')">
+                <img src="velocidad.svg" alt="Velocidad">
+            </button>
+            <button type="button" class="btn-icono-prueba" aria-label="Medio Fondo" onclick="seleccionarPrueba('MEDIO FONDO', true, '#821810', 'mediofondo.svg')">
+                <img src="mediofondo.svg" alt="Medio Fondo">
+            </button>
+            <button type="button" class="btn-icono-prueba" aria-label="Longitud" onclick="seleccionarPrueba('LONGITUD', false, '#496125', 'longitud.svg')">
+                <img src="longitud.svg" alt="Longitud">
+            </button>
+            <button type="button" class="btn-icono-prueba" aria-label="Pies Juntos" onclick="seleccionarPrueba('PIES JUNTOS', false, '#26A537', 'piesjuntos.svg')">
+                <img src="piesjuntos.svg" alt="Pies Juntos">
+            </button>
+            <button type="button" class="btn-icono-prueba" aria-label="Triple Salto" onclick="seleccionarPrueba('TRIPLE SALTO', false, '#0E662F', 'triplesalto.svg')">
+                <img src="triplesalto.svg" alt="Triple Salto">
+            </button>
+            <button type="button" class="btn-icono-prueba" aria-label="Peso" onclick="seleccionarPrueba('PESO', false, '#0B7897', 'peso.svg')">
+                <img src="peso.svg" alt="Peso">
+            </button>
+            <button type="button" class="btn-icono-prueba" aria-label="Jabalina" onclick="seleccionarPrueba('JABALINA', false, '#034D77', 'jabalina.svg')">
+                <img src="jabalina.svg" alt="Jabalina">
+            </button>
+            <button type="button" class="btn-icono-prueba" aria-label="Disco" onclick="seleccionarPrueba('DISCO', false, '#1F2B50', 'disco.svg')">
+                <img src="disco.svg" alt="Disco">
+            </button>
+        </div>
     </div>
 
     <!-- 2. PREVIA JUEZ -->
@@ -492,7 +528,6 @@
         <div class="previa-svg-contenedor">
             <img id="previa-svg" src="" alt="">
         </div>
-        <h2 id="previa-titulo"></h2>
         <div class="input-box">
             <label for="nombre-juez">Nombre del Juez:</label>
             <input type="text" id="nombre-juez" placeholder="Introduce tu nombre">
@@ -516,8 +551,8 @@
     <!-- 4. REGISTRO CARRERA -->
     <div id="p-reg-carrera" class="pantalla">
         <div class="cabecera-registro">
+            <h3 class="titulo-registro">REGISTRO</h3>
             <img id="logo-reg-carrera" class="logo-registro" src="" alt="">
-            <h3 id="carrera-titulo" class="titulo-registro">REGISTRO DE TIEMPO</h3>
         </div>
         <div class="cuadro-info" id="cuadro-tiempo">0,00</div>
         <div class="input-box">
@@ -527,18 +562,18 @@
         <div class="alerta" id="alerta-carrera"></div>
         <button type="button" class="btn-guardar-ancho" onclick="guardarRegistroCarrera()">Guardar</button>
         <div class="fila-botones">
-            <button type="button" class="btn-siguiente" onclick="siguienteCarrera()">Siguiente</button>
+            <button type="button" class="btn-siguiente" style="background-color: #2b6cb0;" onclick="siguienteCarrera()">Siguiente</button>
             <button type="button" class="btn-finalizar" onclick="finalizarCarrera()">Finalizar prueba</button>
         </div>
         <div class="contador-registros" id="contador-carrera">Participantes registrados: 0</div>
         <div class="tabla-contenedor" id="tabla-carrera-contenedor"></div>
     </div>
 
-<!-- 5. REGISTRO SALTOS / LANZAMIENTOS -->
+    <!-- 5. REGISTRO SALTOS / LANZAMIENTOS -->
     <div id="p-reg-saltos" class="pantalla">
         <div class="cabecera-registro">
+            <h3 class="titulo-registro">REGISTRO</h3>
             <img id="logo-reg-saltos" class="logo-registro" src="" alt="">
-            <h3 id="saltos-titulo" class="titulo-registro"></h3>
         </div>
         <div class="input-box">
             <label for="dorsal-saltos">Dorsal:</label>
@@ -568,7 +603,6 @@
         let esCarrera = false;
         let colorActual = '#2b6cb0';
         let nombreJuez = '';
-        // Estructura: { "12": { marcaTexto: "74,23", valorNumerico: 74.23 } }
         let registros = {};
 
         let cronoEstado = 0;
@@ -599,21 +633,12 @@
                     registros: registros
                 };
                 localStorage.setItem(CLAVE_RESPALDO, JSON.stringify(payload));
-            } catch (e) {
-                // Ignorar si el almacenamiento local está lleno o bloqueado
-            }
-        }
-
-        function actualizarLogosCabecera(pantallaId) {
-            const mostrarLogos = (pantallaId === 'p-inicio');
-            document.getElementById('logo-izq').classList.toggle('visible', mostrarLogos);
-            document.getElementById('logo-der').classList.toggle('visible', mostrarLogos);
+            } catch (e) {}
         }
 
         function cambiarPantalla(id) {
             document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activo'));
             document.getElementById(id).classList.add('activo');
-            actualizarLogosCabecera(id);
         }
 
         function seleccionarPrueba(prueba, carrera, colorHex, archivoSvg) {
@@ -634,7 +659,6 @@
             document.getElementById('logo-reg-saltos').src = archivoSvg;
             document.getElementById('logo-reg-saltos').alt = `Logo ${prueba}`;
 
-            document.getElementById('previa-titulo').textContent = prueba;
             document.getElementById('texto-explicativo').textContent = textosExplicativos[prueba] || '';
             cambiarPantalla('p-previa');
         }
@@ -653,7 +677,6 @@
                 resetCrono();
                 cambiarPantalla('p-crono');
             } else {
-                document.getElementById('saltos-titulo').textContent = pruebaActual;
                 document.getElementById('dorsal-saltos').value = '';
                 document.getElementById('marca-saltos').value = '';
                 document.getElementById('alerta-saltos').textContent = '';
@@ -668,7 +691,6 @@
         }
 
         function parsearTiempoASegundos(texto) {
-            // Acepta "01:14.23", "01:14,23", "74.23", "74,23", etc.
             const limpio = texto.trim().replace(/\s+/g, '');
             if (!limpio) return null;
 
@@ -899,7 +921,6 @@
 
         function guardarTiempoCrono(e) {
             e.stopPropagation();
-            document.getElementById('carrera-titulo').textContent = `REGISTRO - ${pruebaActual}`;
             document.getElementById('cuadro-tiempo').textContent = `${tiempoSegundosTexto} seg (${tiempoCronoDisplay})`;
             document.getElementById('dorsal-carrera').value = '';
             document.getElementById('alerta-carrera').textContent = '';
@@ -970,21 +991,7 @@
             return true;
         }
 
-        function siguienteSaltos() {
-            const dorsalActual = document.getElementById('dorsal-saltos').value.trim();
-            const marcaActual = document.getElementById('marca-saltos').value.trim();
-            if (dorsalActual || marcaActual) {
-                if (!guardarRegistroSaltos()) return;
-            } else if (Object.keys(registros).length === 0) {
-                document.getElementById('alerta-saltos').textContent = '⚠️ Guarda al menos un registro antes de continuar';
-                return;
-            }
-            document.getElementById('dorsal-saltos').value = '';
-            document.getElementById('marca-saltos').value = '';
-            document.getElementById('dorsal-saltos').focus();
-        }
-
-	function finalizarSaltos() {
+        function finalizarSaltos() {
             const dorsalActual = document.getElementById('dorsal-saltos').value.trim();
             const marcaActual = document.getElementById('marca-saltos').value.trim();
             if (dorsalActual || marcaActual) {
@@ -1044,7 +1051,6 @@
                 enviadoDrive = false;
             }
 
-            // Descarga local de respaldo sin revocar la URL de inmediato (evita que iOS/Numbers pierda el archivo)
             const blob = new Blob([contenidoCSV], { type: 'text/csv;charset=utf-8;' });
             const urlLocal = URL.createObjectURL(blob);
             const link = document.createElement('a');
