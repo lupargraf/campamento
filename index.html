@@ -242,7 +242,7 @@
     // (En diciembre a partir del día 15, o en enero del 1 al 6 inclusive)
     const month = now.getMonth(); // 0 = enero, 11 = diciembre
     const day = now.getDate();
-    const isChristmasSeason = (month === 0 && day <= 6) || (month === 11 && day >= 15);
+    const isChristmasSeason = (month === 0 && day <= 6) || (month === 11 && day >= 1);
 
     if (isChristmasSeason) {
       document.body.classList.add('xmas-active');
