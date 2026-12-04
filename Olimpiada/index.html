@@ -90,23 +90,23 @@
         }
 
         .btn-icono-prueba {
-            background: #ffffff;
-            border: 2px solid #e2e8f0;
+            background: var(--color-btn, #ffffff);
+            border: none;
             border-radius: 14px;
             padding: 6px;
             cursor: pointer;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
             display: flex;
             align-items: center;
             justify-content: center;
             min-height: 0;
             min-width: 0;
-            transition: transform 0.08s ease, box-shadow 0.15s ease;
+            transition: transform 0.08s ease, filter 0.15s ease;
         }
 
         .btn-icono-prueba:active {
             transform: scale(0.96);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+            filter: brightness(0.92);
         }
 
         .btn-icono-prueba img {
@@ -514,28 +514,28 @@
             <img src="logo-olimpiada-el-chaparral.svg" alt="Logo Olimpiada El Chaparral">
         </div>
         <div class="grid-pruebas">
-            <button type="button" class="btn-icono-prueba" aria-label="Velocidad" onclick="seleccionarPrueba('VELOCIDAD', true, '#D31216', 'velocidad.svg')">
+            <button type="button" class="btn-icono-prueba" style="--color-btn: #D31216;" aria-label="Velocidad" onclick="seleccionarPrueba('VELOCIDAD', true, '#D31216', 'velocidad.svg')">
                 <img src="velocidad.svg" alt="Velocidad">
             </button>
-            <button type="button" class="btn-icono-prueba" aria-label="Medio Fondo" onclick="seleccionarPrueba('MEDIO FONDO', true, '#821810', 'mediofondo.svg')">
+            <button type="button" class="btn-icono-prueba" style="--color-btn: #821810;" aria-label="Medio Fondo" onclick="seleccionarPrueba('MEDIO FONDO', true, '#821810', 'mediofondo.svg')">
                 <img src="mediofondo.svg" alt="Medio Fondo">
             </button>
-            <button type="button" class="btn-icono-prueba" aria-label="Longitud" onclick="seleccionarPrueba('LONGITUD', false, '#496125', 'longitud.svg')">
+            <button type="button" class="btn-icono-prueba" style="--color-btn: #496125;" aria-label="Longitud" onclick="seleccionarPrueba('LONGITUD', false, '#496125', 'longitud.svg')">
                 <img src="longitud.svg" alt="Longitud">
             </button>
-            <button type="button" class="btn-icono-prueba" aria-label="Pies Juntos" onclick="seleccionarPrueba('PIES JUNTOS', false, '#26A537', 'piesjuntos.svg')">
+            <button type="button" class="btn-icono-prueba" style="--color-btn: #26A537;" aria-label="Pies Juntos" onclick="seleccionarPrueba('PIES JUNTOS', false, '#26A537', 'piesjuntos.svg')">
                 <img src="piesjuntos.svg" alt="Pies Juntos">
             </button>
-            <button type="button" class="btn-icono-prueba" aria-label="Triple Salto" onclick="seleccionarPrueba('TRIPLE SALTO', false, '#0E662F', 'triplesalto.svg')">
+            <button type="button" class="btn-icono-prueba" style="--color-btn: #0E662F;" aria-label="Triple Salto" onclick="seleccionarPrueba('TRIPLE SALTO', false, '#0E662F', 'triplesalto.svg')">
                 <img src="triplesalto.svg" alt="Triple Salto">
             </button>
-            <button type="button" class="btn-icono-prueba" aria-label="Peso" onclick="seleccionarPrueba('PESO', false, '#0B7897', 'peso.svg')">
+            <button type="button" class="btn-icono-prueba" style="--color-btn: #0B7897;" aria-label="Peso" onclick="seleccionarPrueba('PESO', false, '#0B7897', 'peso.svg')">
                 <img src="peso.svg" alt="Peso">
             </button>
-            <button type="button" class="btn-icono-prueba" aria-label="Jabalina" onclick="seleccionarPrueba('JABALINA', false, '#034D77', 'jabalina.svg')">
+            <button type="button" class="btn-icono-prueba" style="--color-btn: #034D77;" aria-label="Jabalina" onclick="seleccionarPrueba('JABALINA', false, '#034D77', 'jabalina.svg')">
                 <img src="jabalina.svg" alt="Jabalina">
             </button>
-            <button type="button" class="btn-icono-prueba" aria-label="Disco" onclick="seleccionarPrueba('DISCO', false, '#1F2B50', 'disco.svg')">
+            <button type="button" class="btn-icono-prueba" style="--color-btn: #1F2B50;" aria-label="Disco" onclick="seleccionarPrueba('DISCO', false, '#1F2B50', 'disco.svg')">
                 <img src="disco.svg" alt="Disco">
             </button>
         </div>
