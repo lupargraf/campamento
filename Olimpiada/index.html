@@ -921,7 +921,7 @@
             }
         }
 
-        /* TABLA DE REGISTROS (ORDENADA DE MEJOR A PEOR) */
+/* TABLA DE REGISTROS (ORDENADA DE MEJOR A PEOR) */
         function renderizarTabla() {
             const total = registrosActuales.length;
             document.getElementById('contador-carrera').textContent = `Participantes registrados: ${total}`;
@@ -932,22 +932,26 @@
                 html = '<div class="tabla-vacia">Aún no hay dorsales registrados en esta prueba.</div>';
             } else {
                 const etiquetaMarca = esCarrera ? 'Marca (seg.)' : 'Marca (m)';
-               html += `<table class="tabla-marcas"><thead><tr><th>Pos.</th><th>Dorsal</th><th>${etiquetaMarca}</th><th>Juez</th><th></th></tr></thead><tbody>`;
-               registrosActuales.forEach((reg, idx) => {
-                const dorsalAttr = String(reg.dorsal).replace(/"/g, '&quot;');
-                const marcaAttr = String(reg.marcaTexto).replace(/"/g, '&quot;');
-                html += `
-                    <tr>
-                        <td><strong>${idx + 1}º</strong></td>
-                        <td>${reg.dorsal}</td>
-                        <td><strong>${reg.marcaTexto}</strong></td>
-                        <td>${reg.juez || ''}</td>
-                        <td><button type="button" class="btn-eliminar-fila" title="Eliminar registro" onclick="eliminarRegistro('${dorsalAttr}', '${marcaAttr}', this)">✕</button></td>
-                    </tr>
-                `;
-            });
-            html += '</tbody></table>';
+                html += `<table class="tabla-marcas"><thead><tr><th>Pos.</th><th>Dorsal</th><th>${etiquetaMarca}</th><th>Juez</th><th></th></tr></thead><tbody>`;
+                registrosActuales.forEach((reg, idx) => {
+                    const dorsalAttr = String(reg.dorsal).replace(/"/g, '&quot;');
+                    const marcaAttr = String(reg.marcaTexto).replace(/"/g, '&quot;');
+                    html += `
+                        <tr>
+                            <td><strong>${idx + 1}º</strong></td>
+                            <td>${reg.dorsal}</td>
+                            <td><strong>${reg.marcaTexto}</strong></td>
+                            <td>${reg.juez || ''}</td>
+                            <td><button type="button" class="btn-eliminar-fila" title="Eliminar registro" onclick="eliminarRegistro('${dorsalAttr}', '${marcaAttr}', this)">✕</button></td>
+                        </tr>
+                    `;
+                });
+                html += '</tbody></table>';
             }
+
+            document.getElementById('tabla-carrera-contenedor').innerHTML = html;
+            document.getElementById('tabla-saltos-contenedor').innerHTML = html;
+        }
 
         async function eliminarRegistro(dorsal, marcaTexto, btnEl) {
             const ok = confirm(`¿Eliminar el registro del dorsal ${dorsal} (marca: ${marcaTexto}) de la hoja de Google Sheets?`);
