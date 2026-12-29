@@ -486,6 +486,27 @@
             font-size: 0.88rem;
             text-align: center;
         }
+
+        .btn-eliminar-fila {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .btn-eliminar-fila:active {
+            background: #fecaca;
+        }
+
+        .btn-eliminar-fila:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
     </style>
     <link rel="icon" type="image/png+xml" href="favicon_olimpiada.png?v=1">
     <link rel="apple-touch-icon" href="favicon_olimpiada.png?v=1">
@@ -911,19 +932,57 @@
                 html = '<div class="tabla-vacia">Aún no hay dorsales registrados en esta prueba.</div>';
             } else {
                 const etiquetaMarca = esCarrera ? 'Marca (seg.)' : 'Marca (m)';
-                html += `<table class="tabla-marcas"><thead><tr><th>Pos.</th><th>Dorsal</th><th>${etiquetaMarca}</th><th>Juez</th></tr></thead><tbody>`;
-                registrosActuales.forEach((reg, idx) => {
-                    html += `
-                        <tr>
-                            <td><strong>${idx + 1}º</strong></td>
-                            <td>${reg.dorsal}</td>
-                            <td><strong>${reg.marcaTexto}</strong></td>
-                            <td>${reg.juez || ''}</td>
-                        </tr>
-                    `;
-                });
-                html += '</tbody></table>';
+               html += `<table class="tabla-marcas"><thead><tr><th>Pos.</th><th>Dorsal</th><th>${etiquetaMarca}</th><th>Juez</th><th></th></tr></thead><tbody>`;
+               registrosActuales.forEach((reg, idx) => {
+                const dorsalAttr = String(reg.dorsal).replace(/"/g, '&quot;');
+                const marcaAttr = String(reg.marcaTexto).replace(/"/g, '&quot;');
+                html += `
+                    <tr>
+                        <td><strong>${idx + 1}º</strong></td>
+                        <td>${reg.dorsal}</td>
+                        <td><strong>${reg.marcaTexto}</strong></td>
+                        <td>${reg.juez || ''}</td>
+                        <td><button type="button" class="btn-eliminar-fila" title="Eliminar registro" onclick="eliminarRegistro('${dorsalAttr}', '${marcaAttr}', this)">✕</button></td>
+                    </tr>
+                `;
+            });
+            html += '</tbody></table>';
             }
+
+        async function eliminarRegistro(dorsal, marcaTexto, btnEl) {
+            const ok = confirm(`¿Eliminar el registro del dorsal ${dorsal} (marca: ${marcaTexto}) de la hoja de Google Sheets?`);
+            if (!ok) return;
+
+            const idAlerta = esCarrera ? 'alerta-carrera' : 'alerta-saltos';
+            const alerta = document.getElementById(idAlerta);
+            alerta.textContent = '';
+
+            if (btnEl) btnEl.disabled = true;
+
+            try {
+                const res = await llamarAppsScript({
+                    accion: 'eliminar',
+                    usuario: credUsuario,
+                    password: credPassword,
+                    prueba: pruebaActual,
+                    dorsal: dorsal
+                });
+
+                if (!res.ok) {
+                    alerta.textContent = '⚠️ No se pudo eliminar: ' + (res.error || 'Error desconocido');
+                    if (btnEl) btnEl.disabled = false;
+                    return;
+                }
+
+                if (Array.isArray(res.registros)) {
+                    registrosActuales = res.registros;
+                    renderizarTabla();
+                }
+            } catch (err) {
+                alerta.textContent = '⚠️ Sin conexión. No se pudo eliminar el registro.';
+                if (btnEl) btnEl.disabled = false;
+            }
+        }
 
             document.getElementById('tabla-carrera-contenedor').innerHTML = html;
             document.getElementById('tabla-saltos-contenedor').innerHTML = html;
