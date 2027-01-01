@@ -730,7 +730,7 @@ async function cargarListaMonitor() {
         const row = document.createElement('div');
         row.className = 'preso-row' + (done ? ' done' : '');
 
-        const restoTxt = p.resto > 0 ? ` · pierden ${p.resto}` : '';
+        const restoTxt = p.resto > 0 ? ` · pierde ${p.resto}` : '';
         let acciones = '';
         if (SESSION.rol === 'jefe') {
           acciones = `
