@@ -248,13 +248,13 @@
     const INFO_PRUEBAS = {
       A: 'Flexiones de piernas: 20 (4º–5º) o 25 (6º) en menos de 30 s. Torso erguido.',
       B: 'Flexiones de brazos: 10 (4º–5º) o 15 (6º) en menos de 30 s. Cuerpo recto.',
-      C: 'Tiros al larguero: 2 aciertos de 5 intentos desde ~20 m (acercar en 4º y 5º).',
+      C: 'Tiros al larguero: 2 aciertos de 5 intentos desde ~20 m (acercar en 4º–6º).',
       D: 'Colgado: aguantar 1 min en el larguero o barra fina (ajustable). APTO si llega a la alarma.',
-      E: 'Pata coja: recorrer el ancho del campo de fútbol a la pata coja, cogiéndose la pierna que no toca el suelo, sin caerse y sin apoyar la otra pierna.',
+      E: 'Pata coja: recorrer el ancho del campo de fútbol a la pata coja sin caerse.',
       F: 'Puntería: acertar con pelota o piedra a una lata o botella en 5 intentos.',
       G: 'Saltos con pies juntos a uno de los banquillos junto a la entrada de la piscina. Comienzan arriba, deben caer al suelo con pies juntos y volver a saltar al banco con pies juntos. Eso sería un salto. Los de 6º tienen que hacer 30 en menos de 30 s. Los de 5º en menos de 35 s. y los de 4º en menos de 40 s.',
       H: 'Piscina. Hacerse un largo en menos de 30 s., 35 s., 40 s. (6º, 5º, 4º).',
-      I: 'Canastas: 2 tiros libres en 5 intentos. Los de 5º un paso más cerca. Los de 4º dos pasos más cerca.',
+      I: 'Canastas: 2 tiros libres en 5 intentos.',
       J: 'Puzle: puzle deslizante de 20 piezas en menos de 2 min.',
       K: 'Cuentas mentales (1 min): 4º (meta 100), 5º (meta 1000), 6º (meta 500).',
       L: 'Figuras de un trazo: completar en menos de 1 min sin repetir segmento.'
@@ -291,15 +291,14 @@
     ];
 
     let CLAVE = '', SESSION = null, DATOS = null;
+    let salvadorPollId = null;
+    let salvadorPollBusy = false;
     let MONITOR_ITEMS = [], MONITOR_ABIERTOS = {};
     let remainingMs = 30000, running = false, endTime = 0, rafId = null, alarmTimer = null, audioCtx = null;
     let sirenAudio = null, sirenIndex = 0;
     let kIndex = 0;
 
     async function apiCall(action, payload = {}) {
-      if (!API_URL || API_URL.startsWith('PEGA_AQUI_')) {
-        throw new Error('Falta configurar API_URL en index.html.');
-      }
       const res = await fetch(API_URL, {
         method: 'POST',
         redirect: 'follow',
@@ -534,11 +533,35 @@
     }
 
     function salir() {
+      detenerPollSalvador();
       cerrarTimer();
       CLAVE = ''; SESSION = null; DATOS = null; MONITOR_ITEMS = []; MONITOR_ABIERTOS = {};
       ['viewMonitor', 'viewLista', 'boxJefeTop'].forEach(id => document.getElementById(id).classList.add('hidden'));
       document.getElementById('viewLogin').classList.remove('hidden');
       document.getElementById('claveInput').value = '';
+    }
+
+    function iniciarPollSalvador() {
+      detenerPollSalvador();
+      if (SESSION?.rol !== 'salvador') return;
+
+      salvadorPollId = setInterval(async () => {
+        if (SESSION?.rol !== 'salvador' || salvadorPollBusy || document.hidden) return;
+        salvadorPollBusy = true;
+        try {
+          await cargarLista(true);
+        } finally {
+          salvadorPollBusy = false;
+        }
+      }, 10000);
+    }
+
+    function detenerPollSalvador() {
+      if (salvadorPollId !== null) {
+        clearInterval(salvadorPollId);
+        salvadorPollId = null;
+      }
+      salvadorPollBusy = false;
     }
 
     async function entrar() {
@@ -563,6 +586,7 @@
           document.getElementById('viewLista').classList.remove('hidden');
           document.getElementById('boxJefeTop').classList.toggle('hidden', res.rol !== 'jefe');
           cargarLista();
+          iniciarPollSalvador();
         }
       } catch (err) {
         document.getElementById('loginMsg').textContent = 'Error: ' + err.message;
@@ -585,22 +609,22 @@
       }
     }
 
-async function cargarListaMonitor() {
-  const msg = document.getElementById('monMsg');
-  msg.textContent = 'Actualizando listado...';
-  try {
-    const res = await apiCall('getListadoMonitor', { clave: CLAVE });
-    if (!res || !res.ok) {
-      msg.textContent = (res && res.error) || 'No se pudo actualizar el listado.';
-      return;
+    async function cargarListaMonitor() {
+      const msg = document.getElementById('monMsg');
+      msg.textContent = 'Actualizando listado...';
+      try {
+        const res = await apiCall('getListadoMonitor', { clave: CLAVE });
+        if (!res || !res.ok) {
+          msg.textContent = (res && res.error) || 'No se pudo actualizar el listado.';
+          return;
+        }
+        MONITOR_ITEMS = (res.presos || []).slice().sort((a, b) => Number(a.preso) - Number(b.preso));
+        renderListaMonitor();
+        msg.textContent = 'Listado actualizado.';
+      } catch (err) {
+        msg.textContent = 'Error al actualizar: ' + err.message;
+      }
     }
-    MONITOR_ITEMS = (res.presos || []).slice().sort((a, b) => Number(a.preso) - Number(b.preso));
-    renderListaMonitor();
-    msg.textContent = 'Listado actualizado.';
-  } catch (err) {
-    msg.textContent = 'Error al actualizar: ' + err.message;
-  }
-}
 
     function renderListaMonitor() {
       const cont = document.getElementById('monLista');
@@ -666,12 +690,15 @@ async function cargarListaMonitor() {
       }
     }
 
-    async function cargarLista() {
-      document.getElementById('listaMsg').textContent = 'Actualizando...';
+    async function cargarLista(silencioso = false) {
+      if (!silencioso) document.getElementById('listaMsg').textContent = 'Actualizando...';
       try {
         const res = await apiCall('getListado', { clave: CLAVE });
-        document.getElementById('listaMsg').textContent = '';
-        if (!res.ok) { document.getElementById('listaMsg').textContent = res.error; return; }
+        if (!silencioso) document.getElementById('listaMsg').textContent = '';
+        if (!res.ok) {
+          document.getElementById('listaMsg').textContent = res.error;
+          return;
+        }
         DATOS = res;
         document.getElementById('listaTitulo').textContent = SESSION.label;
         document.getElementById('listaRegla').textContent = `${res.numPruebas} pruebas activas · 1 tarjeta cada ${res.divisor}`;
@@ -682,7 +709,7 @@ async function cargarListaMonitor() {
         }
         renderLista();
       } catch (err) {
-        document.getElementById('listaMsg').textContent = 'Error: ' + err.message;
+        if (!silencioso) document.getElementById('listaMsg').textContent = 'Error: ' + err.message;
       }
     }
 
