@@ -583,16 +583,22 @@
       }
     }
 
-    async function cargarListaMonitor() {
-      try {
-        const res = await apiCall('getListadoMonitor', { clave: CLAVE });
-        if (!res || !res.ok) return;
-        MONITOR_ITEMS = (res.presos || []).slice().sort((a, b) => Number(a.preso) - Number(b.preso));
-        renderListaMonitor();
-      } catch (err) {
-        document.getElementById('monLista').innerHTML = `<div class="msg">Error: ${err.message}</div>`;
-      }
+async function cargarListaMonitor() {
+  const msg = document.getElementById('monMsg');
+  msg.textContent = 'Actualizando listado...';
+  try {
+    const res = await apiCall('getListadoMonitor', { clave: CLAVE });
+    if (!res || !res.ok) {
+      msg.textContent = (res && res.error) || 'No se pudo actualizar el listado.';
+      return;
     }
+    MONITOR_ITEMS = (res.presos || []).slice().sort((a, b) => Number(a.preso) - Number(b.preso));
+    renderListaMonitor();
+    msg.textContent = 'Listado actualizado.';
+  } catch (err) {
+    msg.textContent = 'Error al actualizar: ' + err.message;
+  }
+}
 
     function renderListaMonitor() {
       const cont = document.getElementById('monLista');
