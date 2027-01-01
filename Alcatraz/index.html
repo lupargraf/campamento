@@ -3,21 +3,760 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Alcatraz</title>
-  <link rel="icon" type="image/png" href="./favicon-alcatraz.png?v=2">
-  <link rel="shortcut icon" type="image/png" href="./favicon-alcatraz.png?v=2">
-  <link rel="apple-touch-icon" sizes="180x180" href="./favicon-alcatraz.png?v=2">
-  <script>
-    location.replace("https://script.google.com/macros/s/AKfycbxxUIjLeTWkigpvcuDGgGDjXvM-PjKGhn2ZnLQ22KuV4JpRHaSOSiVp6RjgNFCvir8d/exec");
-  </script>
+  <title>Alcatraz · Control</title>
+  <link rel="icon" type="image/png" href="./favicon-alcatraz.png?v=1" />
+  <link rel="shortcut icon" type="image/png" href="./favicon-alcatraz.png?v=1" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./favicon-alcatraz.png?v=1" />
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: hidden; background: #111418; color: #f3f4f6; }
+    .wrap { width: 100%; max-width: 560px; margin: 0 auto; padding: 14px 14px calc(24px + env(safe-area-inset-bottom)); }
+    @media (max-width: 600px) {
+      .wrap { max-width: 100%; padding: 10px; }
+    }
+    .card { background: #1b2028; border: 1px solid #2d3542; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .prueba-desc { background: #12161c; border-left: 3px solid #3b82f6; padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 15px; line-height: 1.45; color: #d1d5db; white-space: pre-line; overflow-wrap: anywhere; }
+    input, button, select { width: 100%; min-width: 0; min-height: 48px; padding: 12px 14px; border-radius: 12px; border: 0; font-size: 16px; }
+    input, select { background: #0f1217; color: #fff; border: 1px solid #394354; margin-bottom: 10px; }
+    button { cursor: pointer; font-weight: 700; touch-action: manipulation; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .btn-blue { background: #0284c7; color: #fff; width: auto; min-height: 44px; padding: 10px 14px; font-size: 15px; white-space: nowrap; }
+    .btn-ghost { background: #2c3545; color: #e5e7eb; }
+    .btn-full-danger { background: #991b1b; color: #fff; min-height: 56px; padding: 16px; font-size: 17px; letter-spacing: .4px; margin-bottom: 12px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+    .msg { margin-top: 8px; font-size: 14px; color: #fbbf24; min-height: 20px; overflow-wrap: anywhere; }
+    .hidden { display: none !important; }
+    .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .top-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .pill { background: #2c3545; padding: 5px 10px; border-radius: 999px; font-size: 13px; display: inline-block; }
+    .stats { font-size: 13px; color: #cbd5e1; margin-top: 6px; }
+    .preso-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #1b2028; border: 1px solid #2c3545; border-radius: 12px; padding: 12px; margin-bottom: 8px; }
+    .preso-main { flex: 1 1 200px; min-width: 0; }
+    .bar-bg { width: 100%; height: 10px; background: #0f1217; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; background: #22c55e; }
+    .mini-btns { display: flex; gap: 8px; align-items: center; }
+    .mini-btns button { width: 48px; min-height: 44px; padding: 0; font-size: 18px; }
+
+    .mon-list-box { margin-top: 12px; border-top: 1px solid #2d3542; padding-top: 12px; }
+    .mon-list-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .mon-item { background: #12161c; border: 1px solid #262f3d; border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
+    .mon-line { display: flex; align-items: center; gap: 10px; }
+    .mon-num { font-weight: 800; min-width: 46px; font-variant-numeric: tabular-nums; }
+    .mon-bar { flex: 1; height: 14px; border-radius: 999px; }
+    .mon-bar.apto { background: #16a34a; }
+    .mon-bar.noapto { background: #dc2626; }
+    .mon-corr-btn { width: auto; min-height: 36px; padding: 6px 10px; font-size: 13px; flex-shrink: 0; }
+    .mon-drawer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #2d3542; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mon-drawer button { min-height: 40px; padding: 8px; font-size: 14px; margin: 0; }
+
+    #timerOverlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      width: 100%;
+      height: 100%;
+      background: #090c10;
+      color: #fff;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 12px calc(16px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      gap: 10px;
+    }
+    .timer-zone {
+      flex: 1 1 auto;
+      min-height: 110px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    #timerOverlay > :last-child { flex-shrink: 0; }
+    #timerOverlay.alarm { animation: flashAlarm 0.45s infinite alternate; }
+    @keyframes flashAlarm { from { background: #450a0a; } to { background: #dc2626; } }
+    .timer-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-shrink: 0; }
+    .timer-rule { font-size: 13px; line-height: 1.3; color: #93c5fd; background: #172554; padding: 8px 10px; border-radius: 10px; flex: 1; }
+    #timerDisplay { font-size: clamp(48px, 16vw, 84px); font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
+    #timerHint { margin-top: 8px; font-size: 15px; color: #d1d5db; }
+    .timer-adj-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+    .timer-adj-row button { margin: 0; min-height: 46px; padding: 8px 6px; font-size: 15px; }
+    .timer-set-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+    .timer-set-row label { font-size: 14px; color: #cbd5e1; display: flex; align-items: center; gap: 8px; margin: 0; }
+    .timer-set-row input { width: 92px; margin: 0; min-height: 46px; padding: 8px; text-align: center; }
+    .timer-set-row button { width: auto; min-height: 46px; padding: 8px 16px; }
+    .k-box { background: #141922; border: 1px solid #334155; border-radius: 12px; padding: 12px; flex-shrink: 0; }
+    .k-op { font-size: clamp(24px, 7vw, 34px); font-weight: 800; text-align: center; margin: 6px 0; overflow-wrap: anywhere; }
+    .k-sol { font-size: 16px; color: #86efac; text-align: center; margin-bottom: 10px; }
+
+    #lPanel { display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; min-height: 0; }
+    .l-picker { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; flex-shrink: 0; }
+    .l-picker button { min-height: 44px; padding: 0; font-size: 17px; margin: 0; background: #2c3545; color: #fff; }
+    .l-picker button.active { background: #2563eb; outline: 2px solid #93c5fd; }
+    .l-stage {
+      flex: 1 1 auto;
+      min-height: 210px;
+      max-height: 52dvh;
+      background: #141922;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .l-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 8px;
+    }
+    .l-placeholder { color: #94a3b8; font-size: 15px; text-align: center; padding: 12px; }
+  </style>
 </head>
-<body style="font-family:system-ui,-apple-system,sans-serif;background:#111418;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100dvh;margin:0;padding:16px;box-sizing:border-box">
-  <div style="display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;max-width:500px">
-    <img src="./favicon-alcatraz.png?v=2" alt="Alcatraz" style="display:block;width:min(100%,500px);max-width:500px;max-height:70dvh;width:auto;height:auto;border-radius:24px" />
-    <a href="https://script.google.com/macros/s/AKfycbxxUIjLeTWkigpvcuDGgGDjXvM-PjKGhn2ZnLQ22KuV4JpRHaSOSiVp6RjgNFCvir8d/exec"
-       style="display:inline-block;background:#2563eb;color:#fff;text-decoration:none;padding:14px 24px;border-radius:12px;font-weight:700;text-align:center">
-      Entrar en Alcatraz
-    </a>
+<body>
+  <div id="timerOverlay" class="hidden">
+    <div class="timer-top">
+      <div id="timerRule" class="timer-rule"></div>
+      <button class="btn-ghost" style="width:auto;min-height:44px;padding:8px 14px;font-size:15px" onclick="cerrarTimer()">Cerrar</button>
+    </div>
+
+    <div id="lPanel" class="hidden">
+      <div class="l-picker">
+        <button id="lBtn1" onclick="elegirFiguraL(1)">1</button>
+        <button id="lBtn2" onclick="elegirFiguraL(2)">2</button>
+        <button id="lBtn3" onclick="elegirFiguraL(3)">3</button>
+        <button id="lBtn4" onclick="elegirFiguraL(4)">4</button>
+        <button id="lBtn5" onclick="elegirFiguraL(5)">5</button>
+      </div>
+      <div class="l-stage">
+        <div id="lPlaceholder" class="l-placeholder">Elige una figura del 1 al 5 para iniciar el tiempo</div>
+        <img id="lImg" class="hidden" alt="Figura de la prueba L" />
+      </div>
+    </div>
+
+    <div id="kPanel" class="k-box hidden">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+        <select id="kCurso" style="margin:0;flex:1" onchange="resetK()">
+          <option value="4">4º Primaria</option>
+          <option value="5">5º Primaria</option>
+          <option value="6">6º Primaria</option>
+        </select>
+        <div id="kProg" class="pill">1/7</div>
+      </div>
+      <div id="kOp" class="k-op">57 + 18</div>
+      <div id="kSol" class="k-sol">Solución: 75</div>
+      <button class="btn-green" onclick="siguienteK()">Siguiente</button>
+    </div>
+
+    <div class="timer-zone" onclick="toggleTimer()">
+      <div id="timerDisplay">00.0</div>
+      <div id="timerHint">Toca aquí para iniciar / pausar</div>
+    </div>
+
+    <div>
+      <div class="timer-adj-row">
+        <button class="btn-ghost" onclick="ajustarSegundos(-5)">-5 s</button>
+        <button class="btn-ghost" onclick="ajustarSegundos(5)">+5 s</button>
+        <button class="btn-primary" onclick="resetTimer()">Reiniciar</button>
+      </div>
+      <div class="timer-set-row">
+        <label for="segInput">
+          Segundos:
+          <input id="segInput" type="number" inputmode="numeric" min="5" max="600" value="30" onchange="fijarSegundos()" />
+        </label>
+        <button class="btn-ghost" onclick="fijarSegundos()">Aplicar</button>
+      </div>
+    </div>
   </div>
+
+  <div class="wrap">
+    <div id="viewLogin" class="card">
+      <h2 style="margin-top:0">La Fuga de Alcatraz</h2>
+      <input id="claveInput" type="password" placeholder="Clave de acceso" autocomplete="off" />
+      <button class="btn-primary" onclick="entrar()">Entrar</button>
+      <div id="loginMsg" class="msg"></div>
+    </div>
+
+    <div id="viewMonitor" class="hidden">
+      <div class="card">
+        <div class="top">
+          <strong id="monTitulo" style="font-size:18px;padding-top:10px">PRUEBA</strong>
+          <div class="top-actions">
+            <button class="btn-ghost" style="width:auto;min-height:42px;padding:8px 12px;font-size:15px" onclick="salir()">Salir</button>
+          </div>
+        </div>
+        <div id="monDesc" class="prueba-desc"></div>
+        <button id="btnTimer" class="btn-ghost" style="margin-bottom:12px" onclick="abrirTimer()">Cuenta atrás</button>
+        <input id="monPreso" type="number" inputmode="numeric" placeholder="Número de preso (400–699)" />
+        <div class="row2">
+          <button class="btn-green" onclick="marcar(true)">APTO</button>
+          <button class="btn-red" onclick="marcar(false)">NO APTO</button>
+        </div>
+        <div id="monMsg" class="msg"></div>
+
+        <div class="mon-list-box">
+          <div class="mon-list-head">
+            <strong id="monResumen" style="font-size:15px">Registrados: 0</strong>
+            <button class="btn-ghost" style="width:auto;min-height:38px;padding:6px 12px;font-size:14px" onclick="cargarListaMonitor()">Actualizar</button>
+          </div>
+          <div id="monLista"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="viewLista" class="hidden">
+      <div id="boxJefeTop" class="hidden">
+        <button id="btnTerminar" class="btn-full-danger" onclick="toggleTerminar()">TERMINAR PRUEBAS</button>
+      </div>
+
+      <div class="card">
+        <div class="top">
+          <div style="min-width:0">
+            <strong id="listaTitulo" style="font-size:18px;display:block">Listado</strong>
+            <div id="listaRegla" class="pill" style="margin-top:6px"></div>
+          </div>
+          <div class="top-actions">
+            <button class="btn-ghost" style="width:auto;min-height:42px;padding:8px 12px;font-size:15px" onclick="cargarLista()">Actualizar</button>
+            <button class="btn-ghost" style="width:auto;min-height:42px;padding:8px 12px;font-size:15px" onclick="salir()">Salir</button>
+          </div>
+        </div>
+        <div id="listaStats" class="stats"></div>
+        <div id="listaMsg" class="msg"></div>
+        <input id="buscarPreso" type="number" inputmode="numeric" placeholder="Filtrar por número de preso..." oninput="renderLista()" />
+      </div>
+
+      <div id="listaPresos"></div>
+    </div>
+  </div>
+
+  <script>
+    const BASE_URL = 'https://lupargraf.github.io/campamento/Alcatraz/';
+    const API_URL = 'PEGA_AQUI_TU_URL_EXEC_DE_APPS_SCRIPT';
+
+    const TIEMPO_PRUEBAS = { A: 30, B: 30, D: 60, G: 30, H: 30, J: 120, K: 60, L: 60 };
+    const INFO_PRUEBAS = {
+      A: 'Flexiones de piernas: 20 (4º–5º) o 25 (6º) en menos de 30 s. Torso erguido.',
+      B: 'Flexiones de brazos: 10 (4º–5º) o 15 (6º) en menos de 30 s. Cuerpo recto.',
+      C: 'Tiros al larguero: 2 aciertos de 5 intentos desde ~20 m (acercar en 4º–6º).',
+      D: 'Colgado: aguantar 1 min en el larguero o barra fina (ajustable). APTO si llega a la alarma.',
+      E: 'Pata coja: recorrer el ancho del campo de fútbol a la pata coja sin caerse.',
+      F: 'Puntería: acertar con pelota o piedra a una lata o botella en 5 intentos.',
+      G: 'Saltos con pies juntos a uno de los banquillos junto a la entrada de la piscina. Comienzan arriba, deben caer al suelo con pies juntos y volver a saltar al banco con pies juntos. Eso sería un salto. Los de 6º tienen que hacer 30 en menos de 30 s. Los de 5º en menos de 35 s. y los de 4º en menos de 40 s.',
+      H: 'Piscina. Hacerse un largo en menos de 30 s., 35 s., 40 s. (6º, 5º, 4º).',
+      I: 'Canastas: 2 tiros libres en 5 intentos.',
+      J: 'Puzle: puzle deslizante de 20 piezas en menos de 2 min.',
+      K: 'Cuentas mentales (1 min): 4º (meta 100), 5º (meta 1000), 6º (meta 500).',
+      L: 'Figuras de un trazo: completar en menos de 1 min sin repetir segmento.'
+    };
+
+    const FIGURAS_L = {
+      1: BASE_URL + 'figura1.png',
+      2: BASE_URL + 'figura2.png',
+      3: BASE_URL + 'figura3.png',
+      4: BASE_URL + 'figura4.png',
+      5: BASE_URL + 'figura5.png'
+    };
+
+    const OPS_K = {
+      '4': [
+        { op: '57 + 18', sol: '75' }, { op: '75 × 4', sol: '300' }, { op: '300 / 6', sol: '50' },
+        { op: '50 + 67', sol: '117' }, { op: '117 / 3', sol: '39' }, { op: '39 × 2', sol: '78' },
+        { op: '78 + 22', sol: '100' }
+      ],
+      '5': [
+        { op: '112 − 35', sol: '77' }, { op: '77 × 3', sol: '231' }, { op: '231 / 7', sol: '33' },
+        { op: '33 × 20', sol: '660' }, { op: '660 / 5', sol: '132' }, { op: '132 × 7', sol: '924' },
+        { op: '924 + 76', sol: '1000' }
+      ],
+      '6': [
+        { op: '5 × 27', sol: '135' }, { op: '135 + 246', sol: '381' }, { op: '381 / 3', sol: '127' },
+        { op: '127 + 450', sol: '577' }, { op: '577 − 95', sol: '482' }, { op: '482 + 18', sol: '500' }
+      ]
+    };
+
+    const SIRENA_URLS = [
+      BASE_URL + 'sirena.mp3',
+      BASE_URL + 'sirena.opus'
+    ];
+
+    let CLAVE = '', SESSION = null, DATOS = null;
+    let MONITOR_ITEMS = [], MONITOR_ABIERTOS = {};
+    let remainingMs = 30000, running = false, endTime = 0, rafId = null, alarmTimer = null, audioCtx = null;
+    let sirenAudio = null, sirenIndex = 0;
+    let kIndex = 0;
+
+    async function apiCall(action, payload = {}) {
+      if (!API_URL || API_URL.startsWith('PEGA_AQUI_')) {
+        throw new Error('Falta configurar API_URL en index.html.');
+      }
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        body: JSON.stringify({ action, ...payload })
+      });
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        throw new Error('Respuesta no JSON del servidor.');
+      }
+    }
+
+    function validarPresoLocal(v) { return /^[456]\d{2}$/.test(String(v || '').trim()); }
+
+    function prepararAudio() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      } catch (e) { return null; }
+    }
+
+    function prepararSirena() {
+      prepararAudio();
+      try {
+        if (!sirenAudio) {
+          sirenAudio = new Audio();
+          sirenAudio.preload = 'auto';
+          sirenAudio.loop = true;
+          sirenAudio.src = SIRENA_URLS[sirenIndex];
+        }
+        sirenAudio.load();
+      } catch (e) {}
+    }
+
+    function sonarTonoRespaldo() {
+      const ctx = prepararAudio();
+      if (!ctx) return;
+      try {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.value = 880;
+        gain.gain.value = 0.25;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { try { osc.stop(); } catch (e) {} }, 650);
+      } catch (e) {}
+    }
+
+    function sonarAlarma() {
+      prepararSirena();
+      if (!sirenAudio) { sonarTonoRespaldo(); return; }
+      sirenAudio.currentTime = 0;
+      const playPromise = sirenAudio.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          if (sirenIndex + 1 < SIRENA_URLS.length) {
+            sirenIndex++;
+            sirenAudio.src = SIRENA_URLS[sirenIndex];
+            sirenAudio.load();
+            const retry = sirenAudio.play();
+            if (retry && typeof retry.catch === 'function') retry.catch(() => sonarTonoRespaldo());
+          } else {
+            sonarTonoRespaldo();
+          }
+        });
+      }
+    }
+
+    function pararAlarma() {
+      clearInterval(alarmTimer);
+      alarmTimer = null;
+      document.getElementById('timerOverlay').classList.remove('alarm');
+      if (sirenAudio) {
+        try { sirenAudio.pause(); sirenAudio.currentTime = 0; } catch (e) {}
+      }
+    }
+
+    function pintarTimer() {
+      const s = Math.max(0, remainingMs) / 1000;
+      document.getElementById('timerDisplay').textContent = s.toFixed(1);
+    }
+
+    function iniciarMarchaTimer() {
+      if (remainingMs <= 0) resetTimer();
+      running = true;
+      endTime = performance.now() + remainingMs;
+      document.getElementById('timerHint').textContent = 'En marcha · Toca para pausar';
+      const tick = () => {
+        if (!running) return;
+        remainingMs = endTime - performance.now();
+        if (remainingMs <= 0) {
+          remainingMs = 0;
+          running = false;
+          pintarTimer();
+          document.getElementById('timerOverlay').classList.add('alarm');
+          document.getElementById('timerHint').textContent = '¡TIEMPO! Toca para silenciar';
+          sonarAlarma();
+          return;
+        }
+        pintarTimer();
+        rafId = requestAnimationFrame(tick);
+      };
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function abrirTimer() {
+      const prueba = SESSION?.prueba;
+      const seg = TIEMPO_PRUEBAS[prueba] || 30;
+      pararAlarma();
+      prepararSirena();
+      running = false;
+      cancelAnimationFrame(rafId);
+      remainingMs = seg * 1000;
+      document.getElementById('segInput').value = seg;
+
+      const esL = prueba === 'L';
+      document.getElementById('lPanel').classList.toggle('hidden', !esL);
+      document.getElementById('kPanel').classList.toggle('hidden', prueba !== 'K');
+
+      if (esL) {
+        document.getElementById('timerRule').textContent = 'L · Elige 1–5 para mostrar figura y arrancar';
+        document.getElementById('lImg').classList.add('hidden');
+        document.getElementById('lImg').removeAttribute('src');
+        document.getElementById('lPlaceholder').classList.remove('hidden');
+        for (let i = 1; i <= 5; i++) document.getElementById('lBtn' + i).classList.remove('active');
+      } else {
+        document.getElementById('timerRule').textContent = prueba === 'D'
+          ? 'D · APTO si aguanta hasta la alarma'
+          : `${prueba} · NO APTO si no termina antes`;
+      }
+
+      if (prueba === 'K') resetK();
+      document.getElementById('timerHint').textContent = esL
+        ? 'Pulsa un número (1–5) para iniciar'
+        : 'Toca aquí para iniciar / pausar';
+      pintarTimer();
+      document.getElementById('timerOverlay').classList.remove('hidden');
+    }
+
+    function elegirFiguraL(num) {
+      pararAlarma();
+      prepararSirena();
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById('lBtn' + i).classList.toggle('active', i === num);
+      }
+      const img = document.getElementById('lImg');
+      img.src = FIGURAS_L[num];
+      img.classList.remove('hidden');
+      document.getElementById('lPlaceholder').classList.add('hidden');
+      document.getElementById('timerRule').textContent = `L · Figura ${num} en curso`;
+
+      cancelAnimationFrame(rafId);
+      running = false;
+      const seg = Math.max(5, Number(document.getElementById('segInput').value) || 60);
+      remainingMs = seg * 1000;
+      pintarTimer();
+      iniciarMarchaTimer();
+    }
+
+    function cerrarTimer() {
+      running = false;
+      cancelAnimationFrame(rafId);
+      pararAlarma();
+      document.getElementById('timerOverlay').classList.add('hidden');
+    }
+
+    function resetTimer() {
+      pararAlarma();
+      running = false;
+      cancelAnimationFrame(rafId);
+      const seg = Math.max(5, Number(document.getElementById('segInput').value) || 30);
+      remainingMs = seg * 1000;
+      document.getElementById('timerHint').textContent = 'Toca aquí para iniciar / pausar';
+      pintarTimer();
+    }
+
+    function ajustarSegundos(delta) {
+      pararAlarma();
+      const actual = Math.max(5, Number(document.getElementById('segInput').value) || 30);
+      const nuevo = Math.max(5, actual + delta);
+      document.getElementById('segInput').value = nuevo;
+      if (!running) { remainingMs = nuevo * 1000; pintarTimer(); }
+      else { endTime += delta * 1000; }
+    }
+
+    function fijarSegundos() {
+      pararAlarma();
+      const nuevo = Math.max(5, Number(document.getElementById('segInput').value) || 30);
+      document.getElementById('segInput').value = nuevo;
+      if (!running) { remainingMs = nuevo * 1000; pintarTimer(); }
+      else { endTime = performance.now() + nuevo * 1000; }
+    }
+
+    function toggleTimer() {
+      if (alarmTimer || (sirenAudio && !sirenAudio.paused)) { pararAlarma(); return; }
+      prepararSirena();
+      if (!running) {
+        iniciarMarchaTimer();
+      } else {
+        running = false;
+        cancelAnimationFrame(rafId);
+        remainingMs = Math.max(0, endTime - performance.now());
+        document.getElementById('timerHint').textContent = 'Pausado · Toca para reanudar';
+      }
+    }
+
+    function resetK() { kIndex = 0; renderK(); }
+    function renderK() {
+      const curso = document.getElementById('kCurso').value;
+      const lista = OPS_K[curso] || OPS_K['4'];
+      if (kIndex >= lista.length) {
+        document.getElementById('kProg').textContent = 'Fin';
+        document.getElementById('kOp').textContent = 'Serie completada';
+        document.getElementById('kSol').textContent = 'Pulsa Reiniciar para repetir serie';
+        return;
+      }
+      const item = lista[kIndex];
+      document.getElementById('kProg').textContent = `${kIndex + 1}/${lista.length}`;
+      document.getElementById('kOp').textContent = item.op;
+      document.getElementById('kSol').textContent = `Solución: ${item.sol}`;
+    }
+    function siguienteK() {
+      const curso = document.getElementById('kCurso').value;
+      const lista = OPS_K[curso] || OPS_K['4'];
+      if (kIndex < lista.length) { kIndex++; renderK(); }
+    }
+
+    function salir() {
+      cerrarTimer();
+      CLAVE = ''; SESSION = null; DATOS = null; MONITOR_ITEMS = []; MONITOR_ABIERTOS = {};
+      ['viewMonitor', 'viewLista', 'boxJefeTop'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      document.getElementById('viewLogin').classList.remove('hidden');
+      document.getElementById('claveInput').value = '';
+    }
+
+    async function entrar() {
+      const clave = document.getElementById('claveInput').value.trim();
+      document.getElementById('loginMsg').textContent = 'Comprobando...';
+      try {
+        const res = await apiCall('autenticar', { clave });
+        if (!res.ok) { document.getElementById('loginMsg').textContent = res.error; return; }
+        CLAVE = clave; SESSION = res; document.getElementById('loginMsg').textContent = '';
+        document.getElementById('viewLogin').classList.add('hidden');
+
+        if (res.rol === 'monitor') {
+          document.getElementById('monTitulo').textContent = res.label;
+          document.getElementById('monDesc').textContent = INFO_PRUEBAS[res.prueba] || 'Registra APTO o NO APTO.';
+          const tieneTiempo = Object.prototype.hasOwnProperty.call(TIEMPO_PRUEBAS, res.prueba);
+          const btn = document.getElementById('btnTimer');
+          btn.classList.toggle('hidden', !tieneTiempo);
+          if (tieneTiempo) btn.textContent = `Cuenta atrás (${TIEMPO_PRUEBAS[res.prueba]} s)`;
+          document.getElementById('viewMonitor').classList.remove('hidden');
+          cargarListaMonitor();
+        } else {
+          document.getElementById('viewLista').classList.remove('hidden');
+          document.getElementById('boxJefeTop').classList.toggle('hidden', res.rol !== 'jefe');
+          cargarLista();
+        }
+      } catch (err) {
+        document.getElementById('loginMsg').textContent = 'Error: ' + err.message;
+      }
+    }
+
+    async function marcar(apto) {
+      const preso = document.getElementById('monPreso').value.trim();
+      if (!preso) { document.getElementById('monMsg').textContent = 'Pon un número de preso.'; return; }
+      if (!validarPresoLocal(preso)) { document.getElementById('monMsg').textContent = 'Debe tener 3 cifras y empezar por 4, 5 o 6.'; return; }
+      document.getElementById('monMsg').textContent = 'Guardando...';
+      try {
+        const res = await apiCall('registrarPrueba', { clave: CLAVE, numeroPreso: preso, apto });
+        if (!res.ok) { document.getElementById('monMsg').textContent = res.error; return; }
+        document.getElementById('monMsg').textContent = `Preso #${res.preso} → ${res.estado}${res.nuevaFila ? ' (añadido)' : ''}`;
+        document.getElementById('monPreso').value = '';
+        cargarListaMonitor();
+      } catch (err) {
+        document.getElementById('monMsg').textContent = 'Error: ' + err.message;
+      }
+    }
+
+    async function cargarListaMonitor() {
+      try {
+        const res = await apiCall('getListadoMonitor', { clave: CLAVE });
+        if (!res || !res.ok) return;
+        MONITOR_ITEMS = (res.presos || []).slice().sort((a, b) => Number(a.preso) - Number(b.preso));
+        renderListaMonitor();
+      } catch (err) {
+        document.getElementById('monLista').innerHTML = `<div class="msg">Error: ${err.message}</div>`;
+      }
+    }
+
+    function renderListaMonitor() {
+      const cont = document.getElementById('monLista');
+      const aptos = MONITOR_ITEMS.filter(p => Number(p.valor) === 1).length;
+      document.getElementById('monResumen').textContent = `APTOS: ${aptos} / Registrados: ${MONITOR_ITEMS.length}`;
+
+      if (!MONITOR_ITEMS.length) {
+        cont.innerHTML = '<div class="stats">Aún no hay registros en esta prueba.</div>';
+        return;
+      }
+
+      cont.innerHTML = '';
+      MONITOR_ITEMS.forEach(p => {
+        const esApto = Number(p.valor) === 1;
+        const abierto = Boolean(MONITOR_ABIERTOS[p.preso]);
+        const item = document.createElement('div');
+        item.className = 'mon-item';
+        item.innerHTML = `
+          <div class="mon-line">
+            <span class="mon-num">#${p.preso}</span>
+            <div class="mon-bar ${esApto ? 'apto' : 'noapto'}"></div>
+            <button class="btn-ghost mon-corr-btn" onclick="toggleCorregirFila('${p.preso}')">Corregir</button>
+          </div>
+          ${abierto ? `
+            <div class="mon-drawer">
+              <button class="${esApto ? 'btn-red' : 'btn-green'}" onclick="cambiarEstadoFila('${p.preso}', ${!esApto})">${esApto ? 'NO APTO' : 'APTO'}</button>
+              <button class="btn-ghost" onclick="quitarFila('${p.preso}')">QUITAR</button>
+            </div>
+          ` : ''}
+        `;
+        cont.appendChild(item);
+      });
+    }
+
+    function toggleCorregirFila(preso) {
+      MONITOR_ABIERTOS[preso] = !MONITOR_ABIERTOS[preso];
+      renderListaMonitor();
+    }
+
+    async function cambiarEstadoFila(preso, apto) {
+      document.getElementById('monMsg').textContent = 'Actualizando...';
+      try {
+        const res = await apiCall('registrarPrueba', { clave: CLAVE, numeroPreso: preso, apto });
+        if (!res.ok) { document.getElementById('monMsg').textContent = res.error; return; }
+        MONITOR_ABIERTOS[preso] = false;
+        document.getElementById('monMsg').textContent = `Preso #${preso} → ${apto ? 'APTO' : 'NO APTO'}`;
+        cargarListaMonitor();
+      } catch (err) {
+        document.getElementById('monMsg').textContent = 'Error: ' + err.message;
+      }
+    }
+
+    async function quitarFila(preso) {
+      document.getElementById('monMsg').textContent = 'Quitando registro...';
+      try {
+        const res = await apiCall('borrarPrueba', { clave: CLAVE, numeroPreso: preso });
+        if (!res.ok) { document.getElementById('monMsg').textContent = res.error; return; }
+        delete MONITOR_ABIERTOS[preso];
+        document.getElementById('monMsg').textContent = `Registro quitado para preso #${preso}`;
+        cargarListaMonitor();
+      } catch (err) {
+        document.getElementById('monMsg').textContent = 'Error: ' + err.message;
+      }
+    }
+
+    async function cargarLista() {
+      document.getElementById('listaMsg').textContent = 'Actualizando...';
+      try {
+        const res = await apiCall('getListado', { clave: CLAVE });
+        document.getElementById('listaMsg').textContent = '';
+        if (!res.ok) { document.getElementById('listaMsg').textContent = res.error; return; }
+        DATOS = res;
+        document.getElementById('listaTitulo').textContent = SESSION.label;
+        document.getElementById('listaRegla').textContent = `${res.numPruebas} pruebas activas · 1 tarjeta cada ${res.divisor}`;
+        if (SESSION.rol === 'jefe') {
+          const btn = document.getElementById('btnTerminar');
+          btn.textContent = res.cerrada ? 'PRUEBAS CERRADAS (PULSAR PARA REABRIR)' : 'TERMINAR PRUEBAS';
+          btn.style.background = res.cerrada ? '#374151' : '#991b1b';
+        }
+        renderLista();
+      } catch (err) {
+        document.getElementById('listaMsg').textContent = 'Error: ' + err.message;
+      }
+    }
+
+    async function toggleTerminar() {
+      if (!DATOS) return;
+      const nuevoEstado = !DATOS.cerrada;
+      const texto = nuevoEstado
+        ? '¿Cerrar las pruebas? Ningún monitor podrá subir más datos y se abrirá el acceso a salvadores.'
+        : '¿Reabrir las pruebas para los monitores?';
+      if (!confirm(texto)) return;
+      document.getElementById('listaMsg').textContent = 'Cambiando estado...';
+      try {
+        const res = await apiCall('setTerminarPruebas', { clave: CLAVE, cerrar: nuevoEstado });
+        if (res.ok) cargarLista();
+        else document.getElementById('listaMsg').textContent = res.error;
+      } catch (err) {
+        document.getElementById('listaMsg').textContent = 'Error: ' + err.message;
+      }
+    }
+
+    function renderLista() {
+      if (!DATOS) return;
+      const filtro = document.getElementById('buscarPreso').value.trim();
+      const maxBar = Math.max(1, DATOS.numPruebas);
+      const cont = document.getElementById('listaPresos');
+      cont.innerHTML = '';
+
+      const totalPresos = DATOS.presos.length;
+      const media = totalPresos ? (DATOS.presos.reduce((s, p) => s + p.total, 0) / totalPresos).toFixed(1) : '0.0';
+      document.getElementById('listaStats').textContent = `Presos registrados: ${totalPresos} · Media: ${media} pruebas`;
+
+      const lista = DATOS.presos
+        .slice()
+        .sort((a, b) => (b.total - a.total) || String(a.preso).localeCompare(String(b.preso)))
+        .filter(p => !filtro || String(p.preso).includes(filtro));
+
+      if (!lista.length) {
+        cont.innerHTML = '<div class="card">No hay presos registrados todavía.</div>';
+        return;
+      }
+
+      lista.forEach(p => {
+        const pct = Math.min(100, Math.round((p.total / maxBar) * 100));
+        const done = Boolean(p.canjeado);
+        const row = document.createElement('div');
+        row.className = 'preso-row' + (done ? ' done' : '');
+
+        const restoTxt = p.resto > 0 ? ` · pierden ${p.resto}` : '';
+        let acciones = '';
+        if (SESSION.rol === 'jefe') {
+          acciones = `
+            <div class="mini-btns">
+              <button class="btn-ghost" onclick="ajustar('${p.preso}', -1)">-</button>
+              <button class="btn-ghost" onclick="ajustar('${p.preso}', 1)">+</button>
+            </div>
+            ${done ? `<button class="btn-ghost" style="width:auto;min-height:42px;padding:8px 10px;font-size:13px" onclick="canjear('${p.preso}', true)">Reactivar</button>` : ''}
+          `;
+        } else if (SESSION.rol === 'salvador' && !done) {
+          acciones = `<button class="btn-blue" onclick="canjear('${p.preso}', false)">Entregar (${p.tarjetas})</button>`;
+        }
+
+        row.innerHTML = `
+          <div class="preso-main">
+            <div><strong>#${p.preso}</strong> · ${p.total} pts · <strong>${p.tarjetas} tarj.</strong>${restoTxt} ${done ? `<span class="pill">${p.canjeado}</span>` : ''}</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </div>
+          ${acciones}
+        `;
+        cont.appendChild(row);
+      });
+    }
+
+    async function ajustar(preso, delta) {
+      const res = await apiCall('ajustarPreso', { clave: CLAVE, numeroPreso: preso, delta });
+      if (res.ok) cargarLista();
+    }
+
+    async function canjear(preso, deshacer) {
+      if (!deshacer && !confirm(`¿Confirmar entrega de tarjetas al preso #${preso}?`)) return;
+      const res = await apiCall('marcarCanjeado', { clave: CLAVE, numeroPreso: preso, deshacer });
+      if (res.ok) cargarLista();
+    }
+  </script>
 </body>
 </html>
